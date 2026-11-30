@@ -13,6 +13,7 @@
     - [📓 Colabノートを開く（08_ttest.ipynb）](https://colab.research.google.com/github/aonoa68/toukei-1/blob/main/colab/08_ttest.ipynb)
     - [📝 課題を提出する（Moodle・第8回）](https://moodle.hokusei.ac.jp/mod/assign/view.php?id=990629)
     - 課題の本文は**このページの末尾**にあります
+    - [🤖 NotebookLMで復習する](https://notebook.google.com/notebook/7bcd0832-4389-4c25-ba81-2eae1cb374af)（この回の内容をAIに質問できます。解説動画もあります）
 <!-- LINKS:END -->
 
 !!! tip "考え方をガイドで確かめる"
