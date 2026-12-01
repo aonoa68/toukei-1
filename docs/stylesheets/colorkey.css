@@ -1,0 +1,29 @@
+/* 図と本文の色の対応づけ（第8回 有意水準）
+   棄却域=赤 / 採択域=藍 / 臨界値=橙 / 信頼区間=緑青
+   SVG 側は同じ値を直書きしている（docs/08_ttest.md）。片方だけ変えないこと。 */
+:root{
+  --ck-rej:#c62828;   /* 棄却域・第一種の誤り */
+  --ck-acc:#5c6bc0;   /* 採択域・第二種の誤り */
+  --ck-crit:#ef6c00;  /* 臨界値 t* */
+  --ck-ci:#00897b;    /* 信頼区間 */
+}
+[data-md-color-scheme="slate"]{
+  --ck-rej:#ef5350;
+  --ck-acc:#9fa8da;
+  --ck-crit:#ffb74d;
+  --ck-ci:#4db6ac;
+}
+.ck-rej,.ck-acc,.ck-crit,.ck-ci{ font-weight:700; }
+.ck-rej{ color:var(--ck-rej); }
+.ck-acc{ color:var(--ck-acc); }
+.ck-crit{ color:var(--ck-crit); }
+.ck-ci{ color:var(--ck-ci); }
+/* 凡例の丸 */
+.ck-dot{
+  display:inline-block; width:0.72em; height:0.72em; border-radius:50%;
+  margin-right:0.35em; vertical-align:baseline;
+}
+.ck-dot-rej{ background:var(--ck-rej); }
+.ck-dot-acc{ background:var(--ck-acc); }
+.ck-dot-crit{ background:var(--ck-crit); }
+.ck-dot-ci{ background:var(--ck-ci); }
