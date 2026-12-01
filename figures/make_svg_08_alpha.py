@@ -173,3 +173,65 @@ B(f'<text x="{(L2+R2)/2:.1f}" y="{H2-16}" font-size="12.5" text-anchor="middle" 
 B('</svg>')
 open(os.path.join(OUT,'08_equiv.svg'), 'w').write("".join(q).replace("*", "&#42;"))
 print('out/08_equiv.svg', len("".join(q)), 'bytes')
+
+
+# ============================================================ 図3
+# 立教「リサーチ方法論2」第9回 スライド7〜10 の見せ方を借りる。
+# 1枚の分布に、検定での名前（棄却域・採択域・臨界値）と
+# 区間推定での名前（信頼係数・信頼区間・信頼限界）を両方つける。
+W3, H3 = 720, 430
+L3, R3 = 70, 664
+def X3(t): return L3 + (t + 4.2) / 8.4 * (R3 - L3)
+TOP3, BASE3 = 96, 262
+def Y3(d): return BASE3 - d / PKMAX * (BASE3 - TOP3)
+
+acc3 = path_from(curve_pts(-TC, TC, X3, Y3), BASE3)
+lt3  = path_from(curve_pts(-4.2, -TC, X3, Y3), BASE3)
+rt3  = path_from(curve_pts(TC, 4.2, X3, Y3), BASE3)
+cv3  = path_from(curve_pts(-4.2, 4.2, X3, Y3))
+
+r = []
+C = r.append
+C(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W3} {H3}" role="img" aria-labelledby="twt twd" '
+  f'style="width:100%;height:auto;max-width:{W3}px;display:block;margin:0.9em auto" font-family="{FONT}" font-size="13">')
+C('<title id="twt">同じ1枚の絵に、検定の名前と区間推定の名前が両方ついている</title>')
+C('<desc id="twd">1つの分布の上側に検定での呼び方、下側に区間推定での呼び方を並べた図。'
+  'まん中の面積95%の部分は、検定では採択域、区間推定では信頼係数95%の範囲すなわち信頼区間である。'
+  '両端の赤い部分は合わせて面積5%で、検定では棄却域、これが有意水準にあたる。'
+  'その境目は、検定では臨界値、区間推定では下方信頼限界・上方信頼限界と呼ぶ。'
+  '名前が2組あるだけで、絵は1枚しかない。</desc>')
+C(f'<text x="0" y="20" font-size="13.5" font-weight="bold" fill="currentColor">同じ1枚の絵に、2組の名前がついているだけ</text>')
+C(f'<text x="0" y="44" font-size="12.5" font-weight="bold" fill="currentColor" fill-opacity="0.85">▲ 検定での呼び方</text>')
+C(f'<path d="{acc3}" fill="{ACC}" fill-opacity="0.16" stroke="none"/>')
+C(f'<path d="{lt3}" fill="{REJ}" fill-opacity="0.80" stroke="none"/>')
+C(f'<path d="{rt3}" fill="{REJ}" fill-opacity="0.80" stroke="none"/>')
+C(f'<path d="{cv3}" fill="none" stroke="{ACC}" stroke-width="2"/>')
+for sgn in (-1, 1):
+    C(f'<line x1="{X3(sgn*TC):.1f}" y1="{TOP3-34}" x2="{X3(sgn*TC):.1f}" y2="{BASE3+86}" stroke="{CRIT}" stroke-width="1.8" stroke-dasharray="5 3"/>')
+C(f'<text x="{X3(0):.1f}" y="{TOP3-18}" font-size="12.5" font-weight="bold" text-anchor="middle" fill="{ACC}">採択域（面積 95%）</text>')
+for t, lab in ((-3.25, "棄却域"), (3.25, "棄却域")):
+    C(f'<text x="{X3(t):.1f}" y="{BASE3-62}" font-size="12.5" font-weight="bold" text-anchor="middle" fill="{REJ}">{lab}</text>')
+    C(f'<text x="{X3(t):.1f}" y="{BASE3-46}" font-size="11.5" text-anchor="middle" fill="{REJ}">2.5%</text>')
+    C(f'<line x1="{X3(t):.1f}" y1="{BASE3-38}" x2="{X3(t*0.76):.1f}" y2="{BASE3-5}" stroke="{REJ}" stroke-width="1.2" stroke-opacity="0.8"/>')
+C(f'<text x="{X3(-TC):.1f}" y="{TOP3-38}" font-size="11.5" font-weight="bold" text-anchor="middle" fill="{CRIT}">臨界値</text>')
+C(f'<text x="{X3(TC):.1f}" y="{TOP3-38}" font-size="11.5" font-weight="bold" text-anchor="middle" fill="{CRIT}">臨界値</text>')
+# 軸
+C(f'<line x1="{L3-6}" y1="{BASE3}" x2="{R3+6}" y2="{BASE3}" stroke="currentColor" stroke-opacity="0.55"/>')
+for t in (-4,-3,-2,-1,0,1,2,3,4):
+    C(f'<line x1="{X3(t):.1f}" y1="{BASE3}" x2="{X3(t):.1f}" y2="{BASE3+5}" stroke="currentColor" stroke-opacity="0.45"/>')
+    C(f'<text x="{X3(t):.1f}" y="{BASE3+19}" font-size="11" text-anchor="middle" fill="currentColor" fill-opacity="0.7">{t}</text>')
+# 下：区間推定での呼び方
+C(f'<text x="0" y="{BASE3+46}" font-size="12.5" font-weight="bold" fill="currentColor" fill-opacity="0.85">▼ 区間推定での呼び方</text>')
+yb = BASE3 + 72
+C(f'<line x1="{X3(-TC):.1f}" y1="{yb}" x2="{X3(TC):.1f}" y2="{yb}" stroke="{CI}" stroke-width="7" stroke-opacity="0.45"/>')
+for e in (-TC, TC):
+    C(f'<line x1="{X3(e):.1f}" y1="{yb-10}" x2="{X3(e):.1f}" y2="{yb+10}" stroke="{CI}" stroke-width="2.6"/>')
+C(f'<text x="{X3(0):.1f}" y="{yb-18}" font-size="12.5" font-weight="bold" text-anchor="middle" fill="{CI}">信頼区間（信頼係数 95%）</text>')
+C(f'<text x="{X3(-TC):.1f}" y="{yb+26}" font-size="11.5" font-weight="bold" text-anchor="middle" fill="{CRIT}">下方信頼限界</text>')
+C(f'<text x="{X3(TC):.1f}" y="{yb+26}" font-size="11.5" font-weight="bold" text-anchor="middle" fill="{CRIT}">上方信頼限界</text>')
+C(f'<text x="{(L3+R3)/2:.1f}" y="{H3-14}" font-size="12.5" text-anchor="middle" fill="currentColor" fill-opacity="0.9">'
+  f'まん中 <tspan fill="{ACC}" font-weight="bold">95%</tspan> ＋ 両端 <tspan fill="{REJ}" font-weight="bold">5%</tspan> = 100%'
+  f'　／　<tspan font-weight="bold">信頼係数 = 1 − 有意水準</tspan></text>')
+C('</svg>')
+open(os.path.join(OUT,'08_names.svg'), 'w').write("".join(r).replace("*", "&#42;"))
+print('out/08_names.svg', len("".join(r)), 'bytes')
