@@ -556,6 +556,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前回の補足 ―― 有意水準 α を、もう一度
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -639,7 +650,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -869,6 +880,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前回の補足 ―― 有意水準 α を、もう一度
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -952,7 +974,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -1048,6 +1070,53 @@
 <li><strong>発展</strong>：偽陽性が増える式と、平方和の分解 <span class="arithmatex">\( SS_{\text{全体}}=SS_{\text{群間}}+SS_{\text{群内}} \)</span> を、自分で導ける</li>
 </ul>
 <p>到達目標との対応：<strong>G2</strong>。</p>
+<hr />
+<h2 id="_2">前回の補足 ―― 有意水準 α を、もう一度<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>今日の多重比較は「<span class="arithmatex">\( \alpha \)</span> という線を何本も引くと何が起きるか」という話なので、先に <span class="arithmatex">\( \alpha \)</span> そのものを押さえ直す。第8回の<a href="../08_ttest/">「有意水準 α ―― 標本を見る前に引く線」</a>に書き足したので、そちらも読むこと。</p>
+<div class="admonition info">
+<p class="admonition-title">3語を、もう一度</p>
+<ul>
+<li><strong>有意水準 <span class="arithmatex">\( \alpha \)</span></strong> … 標本を見る<strong>前に</strong>自分で決める確率。「帰無仮説のもとでこれより珍しければ、偶然では片づけない」という<strong>線</strong>。</li>
+<li><strong>棄却域</strong> … その線を t 軸に引き写した範囲。帰無仮説が正しいときの t の分布で、<strong>両端あわせて面積が <span class="arithmatex">\( \alpha \)</span> になる</strong>ところ。</li>
+<li><strong>臨界値 <span class="arithmatex">\( t^{*} \)</span></strong> … 棄却域の境目の t の値。自由度約60なら 2.00。</li>
+</ul>
+</div>
+<p><strong><span class="arithmatex">\( \alpha \)</span> と p値は別のものである。</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>誰が決めるか</th>
+<th>いつ決まるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>有意水準 <span class="arithmatex">\( \alpha \)</span></strong></td>
+<td><strong>あなた</strong>が決める</td>
+<td>データを<strong>見る前</strong></td>
+</tr>
+<tr>
+<td><strong>p値</strong></td>
+<td><strong>データ</strong>が決める</td>
+<td>計算した<strong>後</strong></td>
+</tr>
+</tbody>
+</table>
+<p>検定の最後にやるのは、この2つを比べるだけ ―― <span class="arithmatex">\( p \le \alpha \)</span> なら棄却する。</p>
+<div class="admonition success">
+<p class="admonition-title">区間推定と検定は、同じ1本の不等式だった</p>
+<p>第8回で式から確かめたとおり、次の3つは<strong>同じ条件を3通りに言ったもの</strong>である。</p>
+<div class="arithmatex">\[ \underbrace{\text{95\%区間が 0 を含まない}}_{\text{区間推定}} \;\iff\; \lvert t \rvert &gt; t^{*} \;\iff\; \underbrace{p &lt; 0.05}_{\text{検定}} \]</div>
+<p>区間の半幅を作る係数と、棄却域の境目は<strong>同じ <span class="arithmatex">\( t^{*} \)</span></strong> だからである。
+一般に、<strong>信頼度 <span class="arithmatex">\( 1-\alpha \)</span> の区間</strong>と<strong>有意水準 <span class="arithmatex">\( \alpha \)</span> の検定</strong>が対応する。</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">今日の話が、ここから始まる</p>
+<p><span class="arithmatex">\( \alpha = 0.05 \)</span> は「<strong>1回の検定</strong>で偽陽性を5%まで許す」という線である。
+では ―― <strong>比較を3回繰り返したら、「どれか1つでも誤って有意になる」確率は何%になるか。</strong>
+5%のままではない。それが今日のフックである。</p>
+</div>
 <hr />
 <h2 id="0">0. フック<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -1258,7 +1327,7 @@
 ANOVAが言うのは「<strong>どこかに</strong>差がある」だけ。どのペアかは事後検定で確かめる。</p>
 </div>
 <hr />
-<h2 id="_2">まとめ<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_3">まとめ<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
