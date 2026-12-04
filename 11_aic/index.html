@@ -1033,7 +1033,8 @@
 
 
 <h1 id="11-aic">第11回　モデル選択とAIC<a class="headerlink" href="#11-aic" title="Permanent link">&para;</a></h1>
-<p><strong>12/19（土）Ⅰ講・補講</strong>（11/17 休講ぶん。実施の方法は決まりしだいMoodleでお知らせします）</p>
+<p><strong>12/19（土）・補講</strong>（11/17 休講ぶん）／🔴 <strong>オンデマンドで実施します。教室には集まりません。</strong>
+解説動画・ノートブック・スライドを 12/19 に Moodle へ掲載します。各自の都合のよい時間に進めてください。</p>
 <blockquote>
 <p>当てはまりの良さ vs 複雑さ ―― オッカムの剃刀の定量化</p>
 </blockquote>
@@ -1084,10 +1085,61 @@
 <hr />
 <h2 id="2-aic">2. AIC ―― テストデータ無しで「予測の良さ」を見積もる<a class="headerlink" href="#2-aic" title="Permanent link">&para;</a></h2>
 <p>毎回データを分けるのは大変。<strong>AIC（赤池情報量規準）</strong> は、<strong>手元のデータだけ</strong>から予測の良さを見積もる指標。</p>
+<div class="admonition info">
+<p class="admonition-title">先に定義 ―― 尤度・対数尤度・パラメータの数 <span class="arithmatex">\(k\)</span></p>
+<p>下の式には、この授業でまだ名前を与えていない量が入っている。<strong>先に置いておく。</strong></p>
+<ul>
+<li><strong>尤度 <span class="arithmatex">\(L\)</span></strong> … そのモデルのもとで、<strong>手元のデータが得られる確率密度</strong>。
+  モデルがデータをよく言い当てているほど大きい。
+  式の第1項に出てくる「<strong>当てはまりの良さ</strong>」の正体がこれである。</li>
+<li><strong>対数尤度 <span class="arithmatex">\(\log L\)</span></strong> … 尤度の対数。観測が独立なら尤度は各観測の確率密度の<strong>積</strong>になるので、
+  対数を取って<strong>和</strong>に直してから使う（第2回でやった「積は対数で和になる」）。</li>
+<li><strong>パラメータの数 <span class="arithmatex">\(k\)</span></strong> … そのモデルが<strong>データから推定した数値の個数</strong>。</li>
+</ul>
+<p>🔴 <strong><span class="arithmatex">\(k\)</span> は「説明変数の本数」ではない。</strong>回帰なら<strong>切片も1つのパラメータ</strong>なので、
+説明変数が <span class="arithmatex">\(p\)</span> 本あれば <span class="arithmatex">\(k = p + 1\)</span> である。今日比べる3つのモデルなら：</p>
+<table>
+<thead>
+<tr>
+<th>モデル</th>
+<th style="text-align: right;">説明変数</th>
+<th style="text-align: right;"><span class="arithmatex">\(k\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 体重のみ</td>
+<td style="text-align: right;">1本</td>
+<td style="text-align: right;"><strong>2</strong></td>
+</tr>
+<tr>
+<td>M2 体重＋集団＋密度</td>
+<td style="text-align: right;">3本</td>
+<td style="text-align: right;"><strong>4</strong></td>
+</tr>
+<tr>
+<td>M3 M2＋でたらめ10本</td>
+<td style="text-align: right;">13本</td>
+<td style="text-align: right;"><strong>14</strong></td>
+</tr>
+</tbody>
+</table>
+<p>ここを取り違えると、手計算したAICがノートの出力と合わなくなる。</p>
+<details class="note">
+<summary>細かい話 ―― 誤差の分散 <span class="arithmatex">\(\sigma^2\)</span> は数えないのか</summary>
+<p>教科書には「正規回帰なら誤差の分散 <span class="arithmatex">\(\sigma^2\)</span> も推定しているので <span class="arithmatex">\(k = p + 2\)</span>」と
+書いてあるものもある。<strong>流儀が2つある</strong>ところで、今日使う <code>statsmodels</code> は
+<span class="arithmatex">\(\sigma^2\)</span> を数えない（<span class="arithmatex">\(k = p + 1\)</span>）。</p>
+<p><strong>どちらでも結論は変わらない。</strong>同じ流儀で全モデルを計算するかぎり、
+AICは全部そろって2ずれるだけで、<strong>モデル間の差は1も動かない</strong>（第3節で見るとおり
+AICは差でしか意味を持たない）。ただし<strong>手計算とノートの数字を突き合わせるときは、
+どちらの流儀かを揃えること。</strong></p>
+</details>
+</div>
 <div class="arithmatex">\[ \text{AIC} = \underbrace{-2 \times (\text{当てはまりの良さ})}_{\text{良いほど小}} + \underbrace{2 \times (\text{パラメータの数})}_{\text{複雑さのペナルティ}} \]</div>
 <ul>
 <li>当てはまりが良いほど第1項が小さい（AIC下がる）</li>
-<li>変数を増やすほど第2項が大きい（AIC上がる＝ペナルティ）</li>
+<li><strong>パラメータを増やすほど</strong>第2項が大きい（AIC上がる＝ペナルティ）</li>
 <li><strong>AICが小さいモデルほど良い</strong>＝「当てはまり」と「複雑さ」のバランスが最良</li>
 </ul>
 <p>これは <strong>オッカムの剃刀</strong>（同じ説明力なら単純なほうを選べ）の定量化だ。</p>
@@ -1420,7 +1472,7 @@ AICは<strong>差</strong>で比べる相対指標で、複雑さには<strong>�
 </ul>
 <p><strong>A2.</strong> AIC（赤池情報量規準）の説明として<strong>最も正しい</strong>のは？</p>
 <ul>
-<li>(ア) 当てはまりの悪さ（−2×対数尤度）に、複雑さ（変数の多さ）のペナルティを足した指標で、<strong>小さいほど良い</strong></li>
+<li>(ア) 当てはまりの悪さ（−2×対数尤度）に、複雑さ（<strong>パラメータの多さ</strong>）のペナルティを足した指標で、<strong>小さいほど良い</strong></li>
 <li>(イ) 大きいほど良いモデルだ</li>
 <li>(ウ) R²と同じもの</li>
 </ul>
