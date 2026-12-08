@@ -625,10 +625,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#f-1" class="md-nav__link">
+  <a href="#f" class="md-nav__link">
     <span class="md-ellipsis">
       
-        対照実験 ―― F が1前後だと、どう見えるか
+        比較例 ―― F が小さく、有意にならない場合
       
     </span>
   </a>
@@ -636,7 +636,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#f" class="md-nav__link">
+  <a href="#f_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         F値の気持ち
@@ -971,10 +971,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#f-1" class="md-nav__link">
+  <a href="#f" class="md-nav__link">
     <span class="md-ellipsis">
       
-        対照実験 ―― F が1前後だと、どう見えるか
+        比較例 ―― F が小さく、有意にならない場合
       
     </span>
   </a>
@@ -982,7 +982,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#f" class="md-nav__link">
+  <a href="#f_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         F値の気持ち
@@ -1250,7 +1250,7 @@ B2で「効果がなくても20回に1回は有意になる」と書いたこと
 <p>次の実習では、すべての母平均が等しい場合に、この割合を数える。</p>
 <hr />
 <h2 id="2">2. 多重比較の罠（シミュレーション）<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<p><strong>本当はすべて同じ母集団（＝差がまったくない）</strong> の k 個の群に、全ペアで t検定する。「最低1つでも有意」になる割合を数えると：</p>
+<p><strong>本当は母平均がすべて等しい（＝差がまったくない）</strong> k 個の群に、全ペアで t検定する。「最低1つでも有意」になる割合を数えると：</p>
 <table>
 <thead>
 <tr>
@@ -1344,13 +1344,84 @@ B2で「効果がなくても20回に1回は有意になる」と書いたこと
 </details>
 <hr />
 <h2 id="3-anova-1">3. ANOVA ―― まず1回で「どこかに差があるか」<a class="headerlink" href="#3-anova-1" title="Permanent link">&para;</a></h2>
-<p>分散分析（ANOVA）は、3群以上を<strong>一度の検定</strong>で「<strong>どこかに差があるか</strong>」だけを判定する。検定を繰り返さないので偽陽性が増えない。</p>
+<p>分散分析（ANOVA）は、3群以上を<strong>一度の検定</strong>で「<strong>どこかに差があるか</strong>」だけを判定する。
+検定するのは次の1組である。</p>
+<div class="arithmatex">\[ H_0:\ \mu_1=\mu_2=\cdots=\mu_k \qquad H_1:\ \text{少なくとも1組の母平均が異なる} \]</div>
+<p>🔴 <strong>「偽陽性が増えない」のは、この1つの帰無仮説についてである。</strong>
+ANOVAのあとに補正なしで全ペアを調べたり、いろいろな変数でANOVAを繰り返したりすれば、
+<strong>その比較のまとまり全体</strong>について §1・§2 の話がまた戻ってくる。</p>
+<div class="admonition danger">
+<p class="admonition-title">🔴 ANOVAが置いている前提（2026年12月8日に書き足しました）</p>
+<p>F が F分布に従うのは、母平均が等しいときだけでは足りない。次の3つも置いている。</p>
+<table>
+<thead>
+<tr>
+<th>前提</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>独立性</strong></td>
+<td>観測（ここでは1種1行）が互いに独立</td>
+</tr>
+<tr>
+<td><strong>正規性</strong></td>
+<td><strong>各群の中</strong>の誤差が正規分布に従う（全群を混ぜた分布ではない）</td>
+</tr>
+<tr>
+<td><strong>等分散性</strong></td>
+<td><strong>各群の母分散が等しい</strong></td>
+</tr>
+</tbody>
+</table>
+<p>🔴 <strong>この授業のデータは、等分散性があやしい。</strong>対数体重の群ごとの不偏分散を計算すると：</p>
+<table>
+<thead>
+<tr>
+<th>科</th>
+<th style="text-align: right;">種数</th>
+<th style="text-align: right;">対数体重の不偏分散</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>オマキザル科</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0.0928</td>
+</tr>
+<tr>
+<td>クモザル科</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.0065</td>
+</tr>
+<tr>
+<td>コビトキツネザル科</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0.1631</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最大と最小の比は約25倍</strong>である。標本の分散が違うだけで母分散を断定はできないが、
+何も言わずに等分散を前提にしてよい差ではない。</p>
+<p>以下では<strong>平方和の分解というしくみを学ぶため</strong>に、3つの前提を置いて計算する。
+実際の分析では、前提が妥当かを確かめ、等分散を仮定しない方法（Welchの分散分析など）と
+比べる必要がある。<strong>この授業の計算は「しくみを見るための例」である。</strong></p>
+<details class="note">
+<summary>この1行は1個体ではなく1種である ―― もう1つの前提</summary>
+<p>このデータの1行は<strong>1種</strong>である。近縁の種は共通祖先をもつので似やすく、
+<strong>種どうしを独立な観測として扱うことには無理がある</strong>（系統比較法が扱う論点）。
+この実習では計算法の理解を優先して各種を独立として扱うが、
+実際の種間比較では系統的な非独立性も考える必要がある。
+🔴 等分散を直す方法では、この独立性の問題は直らない。</p>
+</details>
+</div>
 <div class="admonition info">
 <p class="admonition-title">先に定義</p>
 <p>この節では次の言葉を使う。先に並べておく。</p>
 <ul>
 <li><strong>群間</strong>（ぐんかん）… グループとグループのあいだ。<strong>グループの平均どうしがどれだけ離れているか</strong></li>
-<li><strong>群内</strong>（ぐんない）… 同じグループの中。<strong>同じグループの個体どうしがどれだけ散らばっているか</strong></li>
+<li><strong>群内</strong>（ぐんない）… 同じグループの中。<strong>同じグループの中でどれだけ散らばっているか</strong>（この例では同じ科の<strong>種どうし</strong>の違い。1行が1種であることに注意）</li>
 <li><strong>平方和</strong>（<span class="arithmatex">\( SS \)</span>）… ズレを二乗して全部足したもの。<strong>ばらつきの総量</strong>。第3回の分散と同じ作り方で、まだ個数で割っていない段階</li>
 <li><strong>平均平方</strong>（<span class="arithmatex">\( MS \)</span>）… 平方和を自由度で割ったもの。<strong>1自由度あたりのばらつき</strong>。これが分散の推定値にあたる</li>
 <li><strong>F値</strong> … <span class="arithmatex">\( MS_{\text{群間}} \div MS_{\text{群内}} \)</span>。<strong>群間のばらつきが、群内のばらつきの何倍か</strong></li>
@@ -1383,7 +1454,7 @@ B2で「効果がなくても20回に1回は有意になる」と書いたこと
 </table>
 <p><strong>ANOVA：F = 151.89、p = 3×10⁻²⁵</strong></p>
 <p>3科の対数体重の母平均がすべて等しいという帰無仮説を棄却した。F＝151.89 は群間平均平方が群内平均平方の約152倍だったことを表す。</p>
-<h3 id="f-1">対照実験 ―― F が1前後だと、どう見えるか<a class="headerlink" href="#f-1" title="Permanent link">&para;</a></h3>
+<h3 id="f">比較例 ―― F が小さく、有意にならない場合<a class="headerlink" href="#f" title="Permanent link">&para;</a></h3>
 <p>同じ科の枠組みで、<strong>差がなさそうな量</strong>を調べる。「科によって、生息地の降水量に差はあるか？」</p>
 <table>
 <thead>
@@ -1413,19 +1484,60 @@ B2で「効果がなくても20回に1回は有意になる」と書いたこと
 <p class="admonition-title">「有意でなかった」も立派な結果</p>
 <p>ただしこれは「差がないことの証明」ではない。<strong>「この種数・このばらつきでは、差を検出できなかった」</strong>が正確な言い方である。</p>
 </div>
-<h3 id="f">F値の気持ち<a class="headerlink" href="#f" title="Permanent link">&para;</a></h3>
+<h3 id="f_1">F値の気持ち<a class="headerlink" href="#f_1" title="Permanent link">&para;</a></h3>
 <p>ANOVAは2種類のばらつきを比べる。</p>
-<div class="arithmatex">\[ F = \frac{\text{群間のばらつき（グループの平均どうしの違い）}}{\text{群内のばらつき（同じグループ内の個人差）}} \]</div>
+<div class="arithmatex">\[ F = \frac{\text{群間のばらつき（グループの平均どうしの違い）}}{\text{群内のばらつき（同じグループの中の散らばり）}} \]</div>
 <ul>
-<li>F が大きい ＝ グループ間の差が個人差より大きい → 「差がある」</li>
-<li>F が1前後 ＝ グループの違いは個人差の範囲 → 「差があるとは言えない」（今回）</li>
+<li>F が大きい ＝ グループの平均の違いが、<strong>母平均がすべて等しいときの標本のゆらぎだけでは説明しにくい</strong> → 「差がある」</li>
+<li>F が小さい ＝ グループの違いは群内のばらつきの範囲 → 「差があるとは言えない」（降水量の例は <span class="arithmatex">\( F=0.08 \)</span>）</li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">🔴 F値は「差の大きさ」ではない（2026年12月8日に書き足しました）</p>
+<p>群間平方和には<strong>種数の重み</strong>が入っている。</p>
+<div class="arithmatex">\[ SS_{\text{群間}} \;=\; \sum_i n_i\,(\bar{x}_i-\bar{x})^2 \]</div>
+<p>だから、平均の差が群内のばらつきに比べて小さくても、<strong><span class="arithmatex">\( n_i \)</span> が大きければ F は大きくなる。</strong>
+第8回でp値について言ったことが、そのまま F にも当てはまる。</p>
+<ul>
+<li><strong>有意かどうか</strong> … F と自由度から出した p値で判断する</li>
+<li><strong>差の大きさ</strong> … 平均の差そのものや効果量で、<strong>別に</strong>確かめる</li>
+</ul>
+</div>
 <h3 id="f-p-f">F から p値へ ―― F分布<a class="headerlink" href="#f-p-f" title="Permanent link">&para;</a></h3>
 <p>F が「大きい」かどうかを決める基準が要る。そこで使うのが <strong>F分布</strong> である。</p>
-<p><strong>帰無仮説（どの群も同じ母集団）が正しいとき</strong>、F がどんな値になりやすいかは、2つの自由度 <span class="arithmatex">\( (k-1,\; N-k) \)</span> だけで決まる。その分布が F分布である。導出③で見るとおり、このとき分子と分母は<strong>どちらも同じ <span class="arithmatex">\( \sigma^2 \)</span> を推定している</strong>ので、<strong>F は 1 のあたりに集まる。</strong></p>
+<p><strong>帰無仮説 <span class="arithmatex">\( \mu_1=\cdots=\mu_k \)</span> が正しく、前提（独立・正規・等分散）も満たされているとき</strong>、
+F がどんな値になりやすいかは、2つの自由度 <span class="arithmatex">\( (k-1,\; N-k) \)</span> だけで決まる。その分布が F分布である。
+導出③で見るとおり、このとき分子と分母は<strong>どちらも同じ <span class="arithmatex">\( \sigma^2 \)</span> を推定している</strong>ので、
+<strong>1 が「比の目安」になる。</strong></p>
+<div class="admonition note">
+<p class="admonition-title">🔴 「1のあたりに集まる」は言いすぎ（2026年12月8日に直しました）</p>
+<p>目安が1なのは正しいが、<strong>1を中心に狭く集まるわけではない。</strong>自由度 <span class="arithmatex">\( (2,65) \)</span> なら、</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理論上の平均</td>
+<td style="text-align: right;"><span class="arithmatex">\( \frac{65}{63} \approx 1.032 \)</span></td>
+</tr>
+<tr>
+<td>中央値</td>
+<td style="text-align: right;">約 <strong>0.70</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( F \ge 1 \)</span> になる確率</td>
+<td style="text-align: right;">約 <strong>37%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>半分以上は1より小さい。</strong>分布の形も、有意になる基準も、2つの自由度で変わる。</p>
+</div>
 <p>p値の出し方は、第8回の t検定とまったく同じである。</p>
 <div class="arithmatex">\[ p \;=\; P\!\left(\,F_{\,k-1,\;N-k} \;\ge\; F_{\text{実測}}\,\right) \]</div>
-<p><strong>帰無仮説が正しい世界で、いま出た F 以上の値が出る確率</strong>である。3科の体重では <span class="arithmatex">\( k=3 \)</span>、<span class="arithmatex">\( N=68 \)</span> なので自由度は <span class="arithmatex">\( (2,\;65) \)</span>、<span class="arithmatex">\( F=151.89 \)</span> で、この確率が <span class="arithmatex">\( 3.2\times10^{-25} \)</span> だった。<strong>1 のあたりに集まるはずのものが152倍まで離れたので、「どの群も同じ」という前提のほうを捨てる。</strong></p>
+<p><strong>帰無仮説が正しい世界で、いま出た F 以上の値が出る確率</strong>である。3科の体重では <span class="arithmatex">\( k=3 \)</span>、<span class="arithmatex">\( N=68 \)</span> なので自由度は <span class="arithmatex">\( (2,\;65) \)</span>、<span class="arithmatex">\( F=151.89 \)</span> で、この確率が <span class="arithmatex">\( 3.2\times10^{-25} \)</span> だった。<strong>目安が1の量が152倍まで離れたので、「母平均がすべて等しい」という帰無仮説のほうを捨てる。</strong></p>
 <p>降水量のほうは <span class="arithmatex">\( F=0.08 \)</span>、<span class="arithmatex">\( p=0.92 \)</span> である。<strong>帰無仮説が正しければ、こういう F はごく普通に出る</strong>ということだ。</p>
 <div class="admonition note">
 <p class="admonition-title">t検定とちがって、裾は片側だけ</p>
@@ -1453,7 +1565,7 @@ F は<strong>ばらつきの比</strong>なので必ず 0 以上で、<strong>�
 <div class="arithmatex">\[ MS_{\text{群間}} = \frac{SS_{\text{群間}}}{k-1}, \qquad MS_{\text{群内}} = \frac{SS_{\text{群内}}}{N-k}, \qquad F = \frac{MS_{\text{群間}}}{MS_{\text{群内}}} \]</div>
 <p>自由度が <span class="arithmatex">\( k-1 \)</span> と <span class="arithmatex">\( N-k \)</span> なのは、導出①（第8回）と同じ理由である。群間では全体平均を、群内では各群の平均を、データから計算して使ってしまっている。</p>
 <p>ここが要点である。<strong>帰無仮説（どの群も同じ母集団）が正しいとき、分子と分母はどちらも同じ <span class="arithmatex">\( \sigma^2 \)</span> の不偏推定になる。</strong> 第8回の導出①で見たとおり、自由度で割った二乗和の期待値は <span class="arithmatex">\( \sigma^2 \)</span> だからだ。同じものを2通りに見積もって割り算しているのだから、比は 1 のあたりに来る。</p>
-<p>群に本当の差があると、<span class="arithmatex">\( \bar{x}_i \)</span> どうしが離れるので分子だけが膨らむ。分母は群内の個人差のままである。だから <strong>F が大きい＝群間のばらつきが個人差では説明しきれない</strong>、となる。</p>
+<p>群に本当の差があると、<span class="arithmatex">\( \bar{x}_i \)</span> どうしが離れるので分子だけが膨らむ。分母は群内の散らばり（この例では<strong>同じ科の種どうしの違い</strong>）のままである。だから <strong>F が大きい＝群間のばらつきが群内の散らばりでは説明しきれない</strong>、となる。</p>
 <p><strong>数値で確かめる</strong>：3科の体重では <span class="arithmatex">\( MS_{\text{群間}} = 13.0433 \)</span>（自由度2）、<span class="arithmatex">\( MS_{\text{群内}} = 0.0859 \)</span>（自由度65）で、比は F = 151.89。また、差のない3群を同じ標本サイズで2万回つくると F の平均は 1.037 となり、理論値 <span class="arithmatex">\( df_2/(df_2-2) = 1.032 \)</span> とほぼ一致する（中央値は 0.698 で、分布が右に裾を引いているため平均より小さい）。</p>
 <div class="admonition note">
 <p class="admonition-title">F 分布そのものは扱わない</p>
@@ -1488,7 +1600,7 @@ ANOVAが言うのは「<strong>どこかに</strong>差がある」だけ。ど�
 </tr>
 <tr>
 <td>ANOVA</td>
-<td>3群以上を1回で「どこかに差があるか」判定。偽陽性が増えない</td>
+<td>3群以上を1回で「どこかに差があるか」判定。<span class="arithmatex">\( H_0:\mu_1=\cdots=\mu_k \)</span> という<strong>1つの</strong>仮説について偽陽性が増えない</td>
 </tr>
 <tr>
 <td>平方和 SS ／ 平均平方 MS</td>
@@ -1500,7 +1612,7 @@ ANOVAが言うのは「<strong>どこかに</strong>差がある」だけ。ど�
 </tr>
 <tr>
 <td>F分布</td>
-<td>帰無仮説が正しいときのFの分布。自由度 <span class="arithmatex">\( (k-1, N-k) \)</span> で決まり、1のあたりに集まる。p値は<strong>上側</strong>の裾の面積</td>
+<td>帰無仮説が正しいときのFの分布。自由度 <span class="arithmatex">\( (k-1, N-k) \)</span> で決まり、<strong>1が比の目安</strong>（ただし半分以上は1より小さい）。p値は<strong>上側</strong>の裾の面積</td>
 </tr>
 <tr>
 <td>ファミリーワイズ誤り率</td>
@@ -1527,6 +1639,13 @@ ANOVAが言うのは「<strong>どこかに</strong>差がある」だけ。ど�
 <p>Colab <code>09_anova.ipynb</code> を実行したうえで答えること。</p>
 <hr />
 <h3 id="a10-440">パートA：選択問題（各10点 ×4＝40点）<a class="headerlink" href="#a10-440" title="Permanent link">&para;</a></h3>
+<div class="admonition info">
+<p class="admonition-title">🔴 A1について（2026年12月8日に書き足しました）</p>
+<p><strong>A1は、Colab実習であなたのノートが出した割合について答えてください。</strong>
+本文 §2 の表は<strong>各群20個体・2万回</strong>、Colab実習は<strong>各群30個体・3,000回</strong>で、
+シミュレーションの条件が違います。だから k=2 の値も本文の表では 4.9%、Colabでは約6%になります。
+どちらも正しく、<strong>まぐれの当たりが増えるという結論は変わりません。</strong></p>
+</div>
 <p><strong>A1.</strong> 本当はどの群も差がないのに、群（検定回数）を 2→3→5→10 と増やして全ペアt検定すると、「最低1つ有意」になった割合はどうなったか。</p>
 <ul>
 <li>(ア) ずっと5%で変わらない</li>
@@ -1563,7 +1682,7 @@ ANOVAが言うのは「<strong>どこかに</strong>差がある」だけ。ど�
 <p><strong>B2.（30点）</strong> 3つの科の生息地の月降水量は、<strong>平均が少し違って見えた</strong>のに、ANOVAでは「差があるとは言えない」という結果になった。<strong>あなたのノートに出た3つの平均とF値・p値を書いたうえで</strong>、<strong>見かけの平均差があるのに「有意差を検出できなかった」</strong>という結果になるのはなぜか、F値（群間のばらつきと群内のばらつき）の考え方を使って説明しなさい。</p>
 <blockquote>
 <p>目安：B1・B2あわせて350〜550字。<strong>自分の言葉</strong>で書くこと。</p>
-<p><strong>字数は目安です。多少の過不足で減点はしません。</strong>見るのは、設問が挙げた要素（上の箇条書き）が書けているかどうかです。ただし要素が抜けていれば、その分は引きます。</p>
+<p><strong>字数は目安です。多少の過不足で減点はしません。</strong>見るのは、<strong>設問で求めた要素</strong>が書けているかどうかです。ただし要素が抜けていれば、その分は引きます。</p>
 </blockquote>
 <div class="admonition abstract">
 <p class="admonition-title">次回予告</p>
