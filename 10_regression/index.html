@@ -1604,11 +1604,41 @@ B1が聞いているのは <strong>6種類の食品＝検定6回</strong>なの�
 これは観察データなので、<strong>体重を増やせば行動圏が広がる</strong>という因果を示したものではない。</p>
 <p>これが第5回でやった<strong>統制</strong>そのものである。<strong>重回帰は、統制を式の中で行う道具でもある。</strong></p>
 </div>
-<p>集団サイズの係数は <strong>0.878</strong>。<strong>体重が同じ種どうしで比べると、集団サイズが10倍の種では、
-予測される行動圏は <span class="arithmatex">\( 10^{0.878}\approx 7.6 \)</span> 倍</strong>である。</p>
-<p>個体群密度の係数は <strong>−0.573</strong> で負である。
-読み方は「<strong>体重と集団サイズが同じ種どうしで比べると、個体群密度が高い種ほど、予測される行動圏は狭い</strong>」。
-個体群密度が2倍なら <span class="arithmatex">\( 2^{-0.573}\approx 0.67 \)</span> 倍である。</p>
+<p>🔴 <strong>係数は、どのモデルのものかで変わる。</strong>上の式は<strong>2つ目のモデル（体重＋集団サイズ）</strong>のもので、
+集団サイズの係数は <strong>0.878</strong> である。「体重が同じ種どうしで比べると、集団サイズが10倍の種では、
+予測される行動圏は <span class="arithmatex">\( 10^{0.878}\approx 7.6 \)</span> 倍」と読む。</p>
+<p><strong>3つ目のモデル（＋個体群密度）</strong>にすると、同じ変数でも係数は変わる。</p>
+<div class="arithmatex">\[ \log(\text{行動圏}) \approx -1.745 + 0.342\times\log(\text{体重}) + 0.788\times\log(\text{集団サイズ}) - 0.573\times\log(\text{個体群密度}) \]</div>
+<table>
+<thead>
+<tr>
+<th>変数</th>
+<th style="text-align: right;">係数</th>
+<th>読み方（<strong>他の2つを一定にして</strong>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>log体重</td>
+<td style="text-align: right;">0.342</td>
+<td>体重が10倍 → 行動圏は約 <strong>2.2倍</strong></td>
+</tr>
+<tr>
+<td>log集団サイズ</td>
+<td style="text-align: right;">0.788</td>
+<td>集団サイズが10倍 → 約 <strong>6.1倍</strong></td>
+</tr>
+<tr>
+<td>log個体群密度</td>
+<td style="text-align: right;"><strong>−0.573</strong></td>
+<td>個体群密度が2倍 → 約 <strong>0.67倍</strong>（狭くなる）</td>
+</tr>
+</tbody>
+</table>
+<p>個体群密度の係数だけが<strong>負</strong>である。
+読み方は「<strong>体重と集団サイズが同じ種どうしで比べると、個体群密度が高い種ほど、予測される行動圏は狭い</strong>」。</p>
+<p><strong>同じ「体重の係数」でも、0.945 → 0.572 → 0.342 と動いた。</strong>
+係数は変数そのものの性質ではなく、<strong>どの変数と一緒に式に入れたかで決まる。</strong></p>
 <p>よく当てはまっている ―― ように見える。<strong>ここで立ち止まる。</strong></p>
 <hr />
 <h2 id="3-r2-r2">3. R²の罠 ―― 変数を足しても、R²は下がらない<a class="headerlink" href="#3-r2-r2" title="Permanent link">&para;</a></h2>
