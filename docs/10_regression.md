@@ -13,6 +13,7 @@
     - [📓 Colabノートを開く（10_regression.ipynb）](https://colab.research.google.com/github/aonoa68/toukei-1/blob/main/colab/10_regression.ipynb)
     - [📝 課題を提出する（Moodle・第10回）](https://moodle.hokusei.ac.jp/mod/assign/view.php?id=990631)
     - 課題の本文は**このページの末尾**にあります
+    - [🤖 NotebookLMで復習する](https://notebook.google.com/notebook/f51ba22b-db84-4e5a-91d9-020dcfa02e1d)（この回の内容をAIに質問できます。約8分の解説動画もあります）
 <!-- LINKS:END -->
 
 !!! tip "考え方をガイドで確かめる"
