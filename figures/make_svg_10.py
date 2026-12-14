@@ -56,12 +56,25 @@ def fig_fit():
     s.line(L, Bt, R, Bt, op=0.4); s.line(L, T, L, Bt, op=0.4)
     s.text((L + R) / 2, Bt + 40, "体重 log10(g)", 11.5, anchor="middle", op=0.8)
     s.text(L - 8, T - 12, "行動圏 log10(km²)", 11, op=0.8)
-    # 残差の縦線（間引いて描く）
+    # 残差の縦線（間引いて描く）。点より先に、はっきり見える太さで描く
     for j in range(0, N, 3):
-        s.line(px(X[j]), py(Y[j]), px(X[j]), py(A + B * X[j]), RED, 0.8, 0.3)
+        s.line(px(X[j]), py(Y[j]), px(X[j]), py(A + B * X[j]), TEAL, 1.4, 0.75)
     for j in range(N):
-        s.circle(px(X[j]), py(Y[j]), 2.6, INDIGO, 0.5)
+        s.circle(px(X[j]), py(Y[j]), 2.4, INDIGO, 0.55)
     s.path([(px(xlo), py(A + B * xlo)), (px(xhi), py(A + B * xhi))], RED, 2.4)
+    # 残差とは何かを、1点だけ大きく示す。
+    # 右の説明欄に近い（＝引き出し線が短くて済む）点のうち、残差が大きいものを選ぶ。
+    # 左側は点がまばらで、上に余白がある。そこを使う。
+    cand = [j for j in range(N) if X[j] < np.percentile(X, 20) and j != i]
+    k = max(cand, key=lambda j: abs(res[j]))
+    yk, yhk = py(Y[k]), py(A + B * X[k])
+    s.line(px(X[k]), yk, px(X[k]), yhk, TEAL, 3.4, 1.0)
+    s.circle(px(X[k]), yk, 4.4, TEAL)
+    s.circle(px(X[k]), yhk, 3.4, RED)
+    lx, ly = px(X[k]) + 14, min(yk, yhk) - 46
+    s.line(px(X[k]) + 2, (yk + yhk) / 2, lx - 4, ly + 22, TEAL, 1, 0.6, dash="3 3")
+    s.text(lx, ly, "この縦の長さが残差", 12, bold=True, color=TEAL)
+    s.text(lx, ly + 17, "実測（緑●） − 予測（赤●）", 11, color=TEAL)
     # パタスモンキー
     s.circle(px(X[i]), py(Y[i]), 5.4, AMBER)
     s.line(px(X[i]), py(Y[i]), px(X[i]), py(A + B * X[i]), AMBER, 2, 0.9)
@@ -71,9 +84,11 @@ def fig_fit():
     s.text(576, 130, f"切片 {A:.3f}".replace("-", "−"), 12.5, color=RED)
     s.text(576, 154, f"R² = {R2:.3f}", 12.5, bold=True)
     s.text(576, 174, f"n = {N}種", 11.5, op=0.8)
-    s.text(576, 204, "細い縦線が", 11, op=0.8)
-    s.text(576, 220, "残差（3つに", 11, op=0.8)
-    s.text(576, 236, "1つを表示）", 11, op=0.8)
+    s.text(576, 206, "緑の縦線＝残差", 11.5, bold=True, color=TEAL)
+    s.text(576, 224, "＝ 実測 − 予測", 11, color=TEAL)
+    s.text(576, 242, "（見やすさのため", 10.5, op=0.75, color=TEAL)
+    s.text(576, 256, "3つに1つを表示）", 10.5, op=0.75, color=TEAL)
+    s.text(576, 278, "太い1本が例", 10.5, op=0.75, color=TEAL)
     s.text(0, 330, f"両方とも対数なので、傾き {B:.3f} は「体重が10倍になると"
            f"行動圏は約 {10**B:.1f}倍」という意味になる。", 11.5, op=0.95)
     s.text(0, 354, "残差の大きい点は「外れ」ではなく、モデルが捉えていない何かの"
