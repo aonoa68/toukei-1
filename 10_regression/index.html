@@ -1225,22 +1225,50 @@
 <p>パートA A1にある <strong>64%</strong> は、ノートで <strong>10群（45ペア）</strong> を総当たりしたときの割合である。
 6回の検定にそのまま当てはめることはできない。<strong>何回検定したかを、まず数えること。</strong></p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">F値を逆向きに読んだ答案があった</p>
-<p>F値は <strong>群間のばらつき ÷ 群内のばらつき</strong>。割り算なので、<strong>1が目安</strong>になる。</p>
+<div class="admonition danger">
+<p class="admonition-title">🔴 F値の読み方 ―― これはこちらの不備です（2026年12月15日に追記・訂正）</p>
+<p>F値は <strong>群間平均平方 ÷ 群内平均平方</strong>。割り算なので、<strong>1が目安</strong>になる。</p>
 <ul>
 <li>1より<strong>大きい</strong>　→ 群の間の差が、群の中のばらつきより勝っている</li>
-<li>1より<strong>小さい</strong>　→ 群の間の差が、群の中のばらつき（個体差）に埋もれている</li>
+<li>1より<strong>ずっと小さい</strong>　→ 群の間の差が、群の中のばらつきに埋もれている</li>
 </ul>
-<p>本文に「<strong>F値は1前後なので</strong>」と書いた答案があった。
-<strong>自分のノートの月降水量のANOVAに出たF値を、もう一度見てほしい。</strong>1と比べてどちらに振れているか。
-そこを読み違えると、結論が逆になる。</p>
-<p>実際、ある答案は最後がこうなっていた。</p>
-<blockquote>
-<p>「<strong>群間の差が個体差に比べて大きく</strong>、差があるとは判断できない」</p>
-</blockquote>
-<p>前半と後半がつながらない。大きいのは<strong>群内（個体差）のほう</strong>である。
-F値を見たら、<strong>分子と分母のどちらが勝ったのか</strong>を言葉に直してから書くこと。</p>
+<p>本文に「<strong>F値は1前後なので</strong>」と書いた答案があった。最初、こちらはこれを読み違いとして<strong>減点した。</strong></p>
+<p><strong>しかし、そう書かせたのはこちらである。</strong></p>
+<ul>
+<li>Colabの見出しが「<strong>3b. 対照実験 ―― F が1前後だと、どう見えるか</strong>」だった。
+  だがこの節で出てくるF値は1前後ではなく、<strong>1よりずっと小さい。</strong></li>
+<li>Colabとスライドが、群内のばらつきを「<strong>個体差</strong>」と書いていた。
+  このデータは<strong>1行が1種</strong>なので、正しくは「同じ科の中での種どうしの違い」である。</li>
+</ul>
+<p>答案にあった「<strong>群間の差が個体差に比べて大きく</strong>、差があるとは判断できない」という文も、
+こちらの言い回しをそのまま使ったものだった。</p>
+<p><strong>12月15日に、Colab（09_anova.ipynb）・スライド・本文のすべてを直した。</strong>
+そして <strong>この読み違いによる減点は取り消す。</strong>該当する人の点は上げ直す。
+出し直しは要らない。<strong>こちらで直す。</strong></p>
+<p>直したあとの読み方は、次のとおりである。</p>
+<table>
+<thead>
+<tr>
+<th>F値</th>
+<th>読み方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1より大きい</td>
+<td>群間のばらつきが群内より大きい → 帰無仮説のもとでは起こりにくい</td>
+</tr>
+<tr>
+<td>1前後</td>
+<td>群間と群内の平均平方が同じくらい → 「差があるとは言えない」</td>
+</tr>
+<tr>
+<td><strong>1よりずっと小さい</strong></td>
+<td><strong>群間の違いが群内のばらつきに埋もれている</strong> → 「差があるとは言えない」</td>
+</tr>
+</tbody>
+</table>
+<p>降水量のANOVAは<strong>3つめ</strong>にあたる。</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">引用について ―― 6名が上限24点になった</p>
