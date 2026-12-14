@@ -1309,6 +1309,44 @@ B1が聞いているのは <strong>6種類の食品＝検定6回</strong>なの�
 <p>「<strong>草食か雑食か</strong>が分かれば、その種の<strong>行動圏の広さ</strong>を予測できるだろうか？」</p>
 </blockquote>
 <div class="admonition info">
+<p class="admonition-title">先に定義 ―― 回帰・単回帰・重回帰</p>
+<p><strong>回帰（regression）</strong> … ある変数から別の変数を<strong>予測する式（モデル）を1本つくる</strong>こと。</p>
+<p>第5回の<strong>相関</strong>は「2つが一緒に動くか」を<strong>1つの数</strong>で表しただけだった。
+回帰はそこから一歩進んで、<strong>「x がこれだけ変わると、y はこれだけ変わる」という式</strong>まで書く。</p>
+<table>
+<thead>
+<tr>
+<th>呼び方</th>
+<th>記号</th>
+<th>意味</th>
+<th>今日の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>目的変数</strong></td>
+<td><span class="arithmatex">\( y \)</span></td>
+<td><strong>予測したいほう</strong></td>
+<td>行動圏の広さ</td>
+</tr>
+<tr>
+<td><strong>説明変数</strong></td>
+<td><span class="arithmatex">\( x \)</span></td>
+<td><strong>予測に使うほう</strong></td>
+<td>栄養段階、体重</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>単回帰</strong> … 説明変数が <strong>1つ</strong>。式は <span class="arithmatex">\( y = a + bx \)</span> という<strong>直線</strong>になる。</li>
+<li><strong>重回帰</strong> … 説明変数が <strong>2つ以上</strong>。<span class="arithmatex">\( y = a + b_1x_1 + b_2x_2 + \cdots \)</span> となる。</li>
+</ul>
+<p><span class="arithmatex">\( a \)</span> を<strong>切片</strong>、<span class="arithmatex">\( b \)</span> を<strong>傾き（回帰係数）</strong>と呼ぶ。
+<strong>この回でいちばん読むのは傾きである</strong> ―― 「<strong>x が1増えると y が <span class="arithmatex">\( b \)</span> 増える</strong>」と読む。</p>
+<p>🔴 <strong>式が書けても、因果が示せたわけではない。</strong>
+第5回でやった相関と因果の区別は、そのまま回帰にも当てはまる。</p>
+</div>
+<div class="admonition info">
 <p class="admonition-title">先に定義 ―― 決定係数 <span class="arithmatex">\( R^2 \)</span></p>
 <p>今日は、直線がどれくらい当たっているかを <strong>1つの数</strong>で表す。それが決定係数である。</p>
 <p><strong>決定係数 <span class="arithmatex">\( R^2 \)</span></strong>（coefficient of determination）… 引いた直線が、
@@ -1349,6 +1387,8 @@ B1が聞いているのは <strong>6種類の食品＝検定6回</strong>なの�
 <div class="arithmatex">\[ \log(\text{行動圏}) \approx -3.883 + 0.933 \times \log(\text{体重}) \qquad (R^2 = 0.462) \]</div>
 <ul>
 <li><strong>回帰直線</strong>：データに最もよく当てはまる直線（最小二乗法＝縦のズレの二乗和を最小に）</li>
+<li><strong>傾き = 0.933</strong>：<span class="arithmatex">\( \log(\text{体重}) \)</span> が1増える（＝<strong>体重が10倍</strong>になる）と、
+  <span class="arithmatex">\( \log(\text{行動圏}) \)</span> が 0.933 増える（＝<strong>行動圏が約8.6倍</strong>）</li>
 <li><strong>切片 = −3.883</strong>：log体重が0（＝1g）のときの予測値</li>
 <li><strong>決定係数 R² = 0.462</strong>：行動圏のばらつきの約46%をモデルが説明</li>
 </ul>
