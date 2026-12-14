@@ -585,6 +585,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前回の答案から
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -630,7 +641,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         両対数のときの傾きは「何倍になるか」を表す
@@ -680,7 +691,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         残差は「外れ」ではなく「発見」でもある
@@ -691,7 +702,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         外挿の危険
@@ -707,7 +718,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -910,6 +921,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前回の答案から
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#0" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -955,7 +977,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         両対数のときの傾きは「何倍になるか」を表す
@@ -1005,7 +1027,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         残差は「外れ」ではなく「発見」でもある
@@ -1016,7 +1038,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         外挿の危険
@@ -1032,7 +1054,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         まとめ
@@ -1128,6 +1150,93 @@
 <li><strong>発展</strong>：最小二乗法から傾き <span class="arithmatex">\( b=S_{xy}/S_{xx} \)</span> と切片 <span class="arithmatex">\( a=\bar{y}-b\bar{x} \)</span> を導き、単回帰では <span class="arithmatex">\( R^2=r^2 \)</span> になることを、自分で示せる</li>
 </ul>
 <p>到達目標との対応：<strong>G3（Pythonで解析）・G2（批判的検証）</strong>。</p>
+<hr />
+<h2 id="_2">前回の答案から<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">この節は、授業で話すことと<strong>同じもの</strong>です</p>
+<p>12月15日の授業の冒頭では、<strong>このページのこの節を画面に出して、そのまま読みます。</strong>
+口だけで足す情報はありません。板書もしません。</p>
+<p>つまり、<strong>この節を読んだ人は、授業に出た人とまったく同じものを受け取っています。</strong>
+出られなかった回も、ここで追いつけます。</p>
+<p>第10回以降も同じで、<strong>前の回の講評は毎回ここ</strong>（次の回のページの「前回の答案から」）に載せます。
+「授業で言ったきり、どこにも残っていない話」は作りません。</p>
+</div>
+<p>第9回（分散分析ANOVA）の記述（パートB・60点）は、<strong>52名</strong>が提出した。<strong>採点は12月14日に終わっている。</strong>
+<strong>52名中40名が満点</strong>、平均 55.6点。よく書けている回だった。</p>
+<div class="admonition success">
+<p class="admonition-title">一番危ない言い切りを、多くの人が避けた</p>
+<p>有意でなかったときに「<strong>差がない</strong>」と結論しないことである。本文に多かったのは、こういう書き方だった。</p>
+<blockquote>
+<p>「これは差がないことの<strong>証明ではなく</strong>、<strong>この人数とこのばらつきでは差を検出できなかった</strong>という意味」</p>
+</blockquote>
+<p>「検出できなかった」と「存在しない」は違う。ここを書き分けられた答案が本当に多かった。</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">いちばん多かった誤り ―― 検定は何回か</p>
+<p>B1は「<strong>6種類</strong>のダイエット食品それぞれについて、食べた群 vs 食べない群でt検定した」という設定だった。
+このとき検定は何回だろうか。</p>
+<p>答えは <strong>6回</strong>である。食品ごとに1回ずつ、2群の比較をしているからだ。補正するなら <span class="arithmatex">\( \alpha = 0.05 \div 6 \)</span>。</p>
+<p>ところが本文には、こういう書き方があった。</p>
+<table>
+<thead>
+<tr>
+<th>本文に出てきた書き方</th>
+<th>どこが違うか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「6種類だから <strong>15ペア</strong>」</td>
+<td>15ペアは、<strong>6つのものを互いに総当たり</strong>で比べたときの数（<span class="arithmatex">\( {}_6C_2 \)</span>）。今回は総当たりではない</td>
+</tr>
+<tr>
+<td>「<strong>12群</strong>あるから」</td>
+<td>群は「食べた／食べない」の2つ×6食品。<strong>12個の群を互いに比べているのではない</strong></td>
+</tr>
+</tbody>
+</table>
+<p>パートA A1にある <strong>64%</strong> は、ノートで <strong>10群（45ペア）</strong> を総当たりしたときの割合である。
+6回の検定にそのまま当てはめることはできない。<strong>何回検定したかを、まず数えること。</strong></p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">F値を逆向きに読んだ答案があった</p>
+<p>F値は <strong>群間のばらつき ÷ 群内のばらつき</strong>。割り算なので、<strong>1が目安</strong>になる。</p>
+<ul>
+<li>1より<strong>大きい</strong>　→ 群の間の差が、群の中のばらつきより勝っている</li>
+<li>1より<strong>小さい</strong>　→ 群の間の差が、群の中のばらつき（個体差）に埋もれている</li>
+</ul>
+<p>本文に「<strong>F値は1前後なので</strong>」と書いた答案があった。
+<strong>自分のノートの月降水量のANOVAに出たF値を、もう一度見てほしい。</strong>1と比べてどちらに振れているか。
+そこを読み違えると、結論が逆になる。</p>
+<p>実際、ある答案は最後がこうなっていた。</p>
+<blockquote>
+<p>「<strong>群間の差が個体差に比べて大きく</strong>、差があるとは判断できない」</p>
+</blockquote>
+<p>前半と後半がつながらない。大きいのは<strong>群内（個体差）のほう</strong>である。
+F値を見たら、<strong>分子と分母のどちらが勝ったのか</strong>を言葉に直してから書くこと。</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">引用について ―― 6名が上限24点になった</p>
+<p>この回は「<strong>自分のノートが出した数値を最低1つ引用すること</strong>」が条件だった。
+引用のない記述は上限24点とすると課題文に書いてある。<strong>6名がここで止まった。</strong></p>
+<p>惜しかったのは、<strong>自分で計算した値</strong>を引いた人である。</p>
+<blockquote>
+<p>「6回検定すれば、少なくとも1回有意になる確率は約26.5%」</p>
+</blockquote>
+<p><span class="arithmatex">\( 1-0.95^6 \)</span> を自分で計算している。考え方としては立派だが、<strong>ノートが出した数値ではない。</strong>
+同じ趣旨の値はノートにも出ているので、そちらを並べて引いてほしい。</p>
+<p>それから、<strong>テンプレートの【平均①】【F値】【p値】のまま</strong>出した答案が1名、
+<strong>数値を入れる場所が空欄のまま</strong>の答案が1名あった。
+提出する前に、<strong>穴が埋まっているかを一度だけ見返すこと。</strong></p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">本文が2文字しか入っていない提出が2件あった</p>
+<p>提出欄に「B1」の2文字だけが入っていた提出が<strong>2件</strong>あった。
+書いた本文を貼り付けそこねたのだと思う。<strong>0点のまま放置せず、出し直してほしい。</strong>
+該当する人の講評欄にも同じことを書いた。</p>
+<p>出し直しの締切は <strong>2027年1月26日(火) 23:59</strong>（全14回共通）。
+<strong>直して点が下がることは絶対にない。</strong>くわしくは<a href="../">ホーム</a>を見ること。</p>
+</div>
 <hr />
 <h2 id="0">0. フック<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
 <blockquote>
@@ -1273,7 +1382,7 @@
 <p>しかも説明変数が2つ以上になれば <span class="arithmatex">\( R^2 \)</span> はもう <span class="arithmatex">\( r^2 \)</span> ではなくなり、<strong>変数を足すだけで必ず上がる</strong>ようになる。なぜそうなるかは、次の §3「R²の罠」で見る。</p>
 </div>
 <p><strong>使った数学</strong>：平方の展開と総和（線I）。相関係数の定義（第5回）。</p>
-<h3 id="_2">両対数のときの傾きは「何倍になるか」を表す<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="_3">両対数のときの傾きは「何倍になるか」を表す<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>傾き <strong>0.933</strong> は、両方を対数にしているので<strong>足し算ではなくかけ算</strong>の関係を意味する。</p>
 <table>
 <thead>
@@ -1372,14 +1481,14 @@
 <p><strong>数値で確かめる</strong>：この回の回帰で、残差の和も、残差と log体重 の相関も、絶対値が <span class="arithmatex">\( 10^{-12} \)</span> より小さくなる。どちらも数値計算の丸め誤差の範囲で 0 である（細かい桁は計算環境によって変わる）。</p>
 <p><strong>使った数学</strong>：最小化の条件式（微I）。積和が 0 ＝ 直交（線I）。</p>
 </details>
-<h3 id="_3">残差は「外れ」ではなく「発見」でもある<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="_4">残差は「外れ」ではなく「発見」でもある<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>予測から最も外れているのは <strong>Erythrocebus patas（パタスモンキー）</strong>。8kgの体格から予測される行動圏の <strong>約49倍</strong>（28.2km²）を使っている。</p>
 <p>これはデータの誤りだろうか。<strong>そうではない。</strong>パタスモンキーは森林ではなく<strong>サバンナで地上生活する</strong>霊長類で、散在する食物を求めて広大な範囲を移動することが知られている。</p>
 <div class="admonition success">
 <p class="admonition-title">残差の大きい点は、モデルが捉えていない何かを教えてくれる</p>
 <p>「当てはまりが悪い」で終わらせず、<strong>なぜ外れたのかを見に行く</strong>。そこにこそ、平均的な傾向では見えない現象がある。</p>
 </div>
-<h3 id="_4">外挿の危険<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<h3 id="_5">外挿の危険<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>モデルを当てはめた体重の範囲は <strong>48g 〜 112,589g</strong>。その外を予測してはいけない。</p>
 <table>
 <thead>
@@ -1415,7 +1524,7 @@
 <strong>外挿は、出てきた数字が正しいかどうか確かめる相手がそもそも存在しない。</strong></p>
 </div>
 <hr />
-<h2 id="_5">まとめ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_6">まとめ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
