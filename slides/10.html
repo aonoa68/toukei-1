@@ -112,7 +112,8 @@ code { font-size: 0.9em; }
 <p><span is="marp-span" data-auto-scaling="downscale-only" class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><mtext>行動圏</mtext><mo>≈</mo><mo>−</mo><mn>3.40</mn><mo>+</mo><mn>0.572</mn><mtext> </mtext><mi>log</mi><mo>⁡</mo><mtext>体重</mtext><mo>+</mo><mn>0.878</mn><mtext> </mtext><mi>log</mi><mo>⁡</mo><mtext>集団サイズ</mtext></mrow><annotation encoding="application/x-tex">\log行動圏 \approx -3.40 + 0.572\,\log体重 + 0.878\,\log集団サイズ 
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord cjk_fallback">行動圏</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">3.40</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">0.572</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord cjk_fallback">体重</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">0.878</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord cjk_fallback">集団サイズ</span></span></span></span></span></p><p>（3変数がそろう137種で推定。n をそろえないとR²の比較が濁る）</p>
 <p>各係数＝「<strong>他を一定にしたとき</strong>」の関連（統制）<br />
-体重の0.572 ＝ <strong>集団サイズが同じ種どうし</strong>で比べたときの体重の効果（体重10倍で約3.7倍）</p>
+体重の0.572 ＝ <strong>集団サイズが同じ種どうし</strong>で比べたときの体重との<strong>関連</strong>（体重10倍で約3.7倍）<br />
+<img class="emoji" draggable="false" alt="🔴" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.2/assets/svg/1f534.svg" data-marp-twemoji=""/> 「効果」ではなく「関連」。観察データなので因果ではない</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-header="統計学Ⅰ（B）2026　第10回" data-theme="default" data-style="section { font-size: 27px; }
 h1 { color: #00695c; }
@@ -130,7 +131,7 @@ code { font-size: 0.9em; }
 <header>統計学Ⅰ（B）2026　第10回</header>
 <h2 id="r%C2%B2%E3%81%AE%E7%BD%A0%E8%B6%B3%E3%81%97%E3%81%A6%E3%82%82%E4%B8%8B%E3%81%8C%E3%82%89%E3%81%AA%E3%81%84">R²の罠：足しても下がらない</h2>
 <p><img src="data/r2_inflation.png" alt="" style="width:560px;" /></p>
-<p><strong>でたらめな乱数</strong>を50本足すだけで R² 0.46→0.67</p>
+<p><strong>でたらめな乱数</strong>を50本足すだけで R² 0.46→0.68</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-header="統計学Ⅰ（B）2026　第10回" data-theme="default" data-style="section { font-size: 27px; }
 h1 { color: #00695c; }
@@ -170,7 +171,7 @@ code { font-size: 0.9em; }
 <h2 id="%E4%BB%96%E3%81%AE%E7%BD%A0%E5%A4%96%E6%8C%BF%E3%81%A8%E6%AE%8B%E5%B7%AE">他の罠：外挿と残差</h2>
 <ul>
 <li><strong>外挿</strong>：1トンの霊長類を入れると <strong>52km²</strong>。エラーは出ないが、そんな種はいない<br />
-→ データ範囲の外は予測できない</li>
+→ 範囲の外でも値は出るが<strong>当たる保証がない</strong>（149kgのヒガシゴリラも範囲外）</li>
 <li><strong>残差</strong>（実際−予測）は必ずプロット。偏りがないか見る</li>
 </ul>
 </section>
