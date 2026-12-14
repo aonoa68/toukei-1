@@ -87,14 +87,23 @@ def fig_fit():
 def fig_r2trap():
     ks = list(range(0, 51))
 
-    def run(k, seed):
+    def one_run(seed):
+        # 🔴 列は入れ子にする。k本目までを残したまま1本ずつ足していく。
+        #    kごとに乱数を作り直すと「同じモデルに変数を足した」ことにならず、
+        #    R²が下がらないという保証もなくなる。
         rg = np.random.default_rng(seed)
-        Xm = np.column_stack([np.ones(N), X] + [rg.normal(0, 1, N) for _ in range(k)])
-        c, *_ = np.linalg.lstsq(Xm, Y, rcond=None)
-        p = Xm @ c
-        return 1 - ((Y - p) ** 2).sum() / ((Y - Y.mean()) ** 2).sum()
+        cols = [np.ones(N), X]
+        out = []
+        for k in ks:
+            if k > 0:
+                cols.append(rg.normal(0, 1, N))
+            Xm = np.column_stack(cols)
+            c, *_ = np.linalg.lstsq(Xm, Y, rcond=None)
+            p = Xm @ c
+            out.append(1 - ((Y - p) ** 2).sum() / ((Y - Y.mean()) ** 2).sum())
+        return out
 
-    runs = np.array([[run(k, 1000 + i) for k in ks] for i in range(60)])
+    runs = np.array([one_run(1000 + i) for i in range(60)])
     med = np.median(runs, axis=0)
     lo = np.percentile(runs, 10, axis=0)
     hi = np.percentile(runs, 90, axis=0)
@@ -104,12 +113,12 @@ def fig_r2trap():
               f"{lo[j]:.3f}〜{hi[j]:.3f}）")
 
     s = Svg(720, 400, "r2",
-            "中身が乱数でも、変数を足せば R² は必ず上がる",
+            "中身が乱数でも、変数を足せば R² は下がらない",
             f"横軸は行動圏と何の関係もない「でたらめな乱数の列」を足した本数、"
             f"縦軸は決定係数 R²。帯は60回くりかえしたときの10〜90%の幅、"
             f"太い線はその中央値。1本も足さないときの{med[0]:.3f}から、"
             f"50本足すと中央値で{med[50]:.3f}まで上がる。"
-            f"R²は決して下がらない。当てはまりの良さは、良いモデルの証拠にならない。")
+            f"どの1本をとっても R² は決して下がらない。当てはまりの良さは、良いモデルの証拠にならない。")
     L, R, T, Bt = 62, 560, 66, 262
     px = lambda k: L + k / 50 * (R - L)
     py = lambda v: Bt - (v - 0.4) / 0.45 * (Bt - T)
@@ -163,7 +172,7 @@ def fig_extrap():
             f"データが実際にある範囲は{10**X.min():.0f}gから{10**X.max():,.0f}gまでで、"
             f"図の中央の帯の部分しかない。"
             f"その外側に直線を伸ばせば、1gの霊長類にも3トンのゾウにも予測値が出るが、"
-            f"確かめる相手が存在しない。外挿は外れ値とは別の問題である。")
+            f"そこでも同じ関係が成り立つかを手元のデータでは確かめられない。データにある149kgのヒガシゴリラも、当てはめた範囲の外にある。外挿は外れ値とは別の問題である。")
     L, R, T, Bt = 62, 600, 70, 254
     xlo, xhi = -0.2, 6.7
     ylo, yhi = -4.6, 2.6
@@ -208,7 +217,7 @@ def fig_extrap():
                    bold=True, color=AMBER)
             s.text(px(lx) + 10, py(ly) + 36, lab, 11, anchor="end", color=AMBER)
     s.text(0, 316, "外れ値は「ありえない値か」を人間が判断できた。"
-           "外挿は、出てきた数字を確かめる相手がそもそも存在しない。", 11.5, op=0.95)
+           "外挿は、そこでも同じ関係が成り立つかを手元のデータでは確かめられない。", 11.5, op=0.95)
     s.text(0, 340, "エラーは出ない。だから自分で範囲を見張るしかない。",
            11.5, op=0.95)
     s.text(0, 374, f"（回帰式は log(行動圏) = {A:.3f} + {B:.3f} × log(体重)。"
