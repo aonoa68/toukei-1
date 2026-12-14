@@ -866,6 +866,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    資料　3つの分布の式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -1159,7 +1186,7 @@
 </div>
 <div class="admonition warning">
 <p class="admonition-title">薄かったのは1点 ―― 自分で出した数字を使い切っていない</p>
-<p>A3で、真の差を2点に固定したまま n を 20 → 100 → 500 と増やすと、
+<p>A3で、真の差を <strong>0.2kg</strong> に固定したまま、各群の頭数 n を 20 → 100 → 500 と増やすと、
 有意になる割合が <strong>8% → 23% → 80%</strong> と動いた。あの3つの数を本文に引いた答案は <strong>49 / 75</strong>。</p>
 <p>残りの26名は「サンプルサイズが大きいと有意になりやすい」と<strong>言葉では正しく書いている。</strong>
 引用ゲートも別の数値で満たしているので、これ自体では減点にならない。</p>
@@ -1190,7 +1217,7 @@ B2で「効果がなくても20回に1回は有意になる」と書いたこと
 <ul>
 <li><strong>有意水準 <span class="arithmatex">\( \alpha \)</span></strong> … 標本を見る<strong>前に</strong>自分で決める確率。「帰無仮説のもとでこれより珍しければ、偶然では片づけない」という<strong>線</strong>。</li>
 <li><strong>棄却域</strong> … その線を t 軸に引き写した範囲。帰無仮説が正しいときの t の分布で、<strong>両端あわせて面積が <span class="arithmatex">\( \alpha \)</span> になる</strong>ところ。</li>
-<li><strong>臨界値 <span class="arithmatex">\( t^{*} \)</span></strong> … 棄却域の境目の t の値。自由度約60なら 2.00。</li>
+<li><strong>臨界値 <span class="arithmatex">\( t^{*} \)</span></strong> … 棄却域の境目の t の値。<strong>有意水準5%の両側検定</strong>なら、自由度約60で <span class="arithmatex">\( \pm 2.00 \)</span>。</li>
 </ul>
 </div>
 <p><strong><span class="arithmatex">\( \alpha \)</span> と p値は別のものである。</strong></p>
@@ -1215,7 +1242,8 @@ B2で「効果がなくても20回に1回は有意になる」と書いたこと
 </tr>
 </tbody>
 </table>
-<p>検定の最後にやるのは、この2つを比べるだけ ―― <span class="arithmatex">\( p \le \alpha \)</span> なら棄却する。</p>
+<p>検定の最後にやるのは、この2つを比べるだけ ―― <span class="arithmatex">\( p \le \alpha \)</span> なら棄却する。
+（境目ちょうど <span class="arithmatex">\( p=\alpha \)</span> になる確率は、連続分布では0である。だから <span class="arithmatex">\( p&lt;\alpha \)</span> と書いても実質は同じで、下の同値の鎖はそちらの書き方にそろえてある。）</p>
 <div class="admonition success">
 <p class="admonition-title">区間推定と検定は、同じ1本の不等式だった</p>
 <p>第8回で式から確かめたとおり、次の3つは<strong>同じ条件を3通りに言ったもの</strong>である。</p>
@@ -1259,7 +1287,7 @@ B2で「効果がなくても20回に1回は有意になる」と書いたこと
 <p class="admonition-title">先に定義</p>
 <p>複数の比較をひとまとめにしたとき、<strong>そのなかで少なくとも1つ第一種の誤りが起きる確率</strong>を
 <strong>ファミリーワイズ誤り率</strong>（family-wise error rate, FWER）という。</p>
-<p>1回あたりの α を5%にしても、<strong>FWER は比較の数だけ膨らむ。</strong> この回で問題にするのは、
+<p>1回あたりの α を5%にしても、<strong>FWER は、比較の数が増えるほど膨らむ。</strong>（どれだけ膨らむかは検定どうしの独立性にもよる。あとの囲みで実測と比べる。） この回で問題にするのは、
 1回あたりの α ではなく、こちらのほうである。</p>
 </div>
 <p>次の実習では、すべての母平均が等しい場合に、この割合を数える。</p>
@@ -1450,23 +1478,30 @@ ANOVAのあとに補正なしで全ペアを調べたり、いろいろな変数
 <tr>
 <th>科</th>
 <th>体重の中央値（n）</th>
+<th>対数体重の平均 <span class="arithmatex">\( \overline{\log_{10}w} \)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>オマキザル科</td>
 <td>492 g（39種）</td>
+<td>2.771</td>
 </tr>
 <tr>
 <td>クモザル科</td>
 <td>6,652 g（16種）</td>
+<td>3.846</td>
 </tr>
 <tr>
 <td>コビトキツネザル科</td>
 <td>69 g（13種）</td>
+<td>1.973</td>
 </tr>
 </tbody>
 </table>
+<p>🔴 <strong>左の列と右の列は別のものである。</strong>中央値は「体重の典型的な大きさ」を g のまま示したもので、
+<strong>ANOVAが比べているのは右の列</strong>（各種の体重を常用対数に直してから取った平均）である。
+対数の平均を元に戻すと幾何平均になり、590 g / 7,009 g / 94 g にあたる。</p>
 <p><strong>ANOVA：F = 151.89、p = 3×10⁻²⁵</strong></p>
 <p>3科の対数体重の母平均がすべて等しいという帰無仮説を棄却した。F＝151.89 は群間平均平方が群内平均平方の約152倍だったことを表す。</p>
 <h3 id="f">比較例 ―― F が小さく、有意にならない場合<a class="headerlink" href="#f" title="Permanent link">&para;</a></h3>
@@ -1523,6 +1558,8 @@ ANOVAのあとに補正なしで全ペアを調べたり、いろいろな変数
 F がどんな値になりやすいかは、2つの自由度 <span class="arithmatex">\( (k-1,\; N-k) \)</span> だけで決まる。その分布が F分布である。
 導出③で見るとおり、このとき分子と分母は<strong>どちらも同じ <span class="arithmatex">\( \sigma^2 \)</span> を推定している</strong>ので、
 <strong>1 が「比の目安」になる。</strong></p>
+<p>→ <strong>F分布の密度関数の式</strong>と、<strong>2つの自由度を動かして形が変わるのを見られる道具</strong>は、
+<a href="../distributions/">資料「3つの分布の式」</a>にある。そこでは <span class="arithmatex">\( t^2=F \)</span>（<strong>t検定はANOVAの <span class="arithmatex">\( k=2 \)</span> の場合</strong>）も数値で確かめられる。</p>
 <div class="admonition note">
 <p class="admonition-title">🔴 「1のあたりに集まる」は言いすぎ（2026年12月8日に直しました）</p>
 <p>目安が1なのは正しいが、<strong>1を中心に狭く集まるわけではない。</strong>自由度 <span class="arithmatex">\( (2,65) \)</span> なら、</p>
@@ -1579,7 +1616,11 @@ F は<strong>ばらつきの比</strong>なので必ず 0 以上で、<strong>�
 <p>平方和は、足すデータが多いほど大きくなる。そのまま比べては不公平なので、それぞれの<strong>自由度</strong>で割って1個あたりに直す。これが平均平方である。</p>
 <div class="arithmatex">\[ MS_{\text{群間}} = \frac{SS_{\text{群間}}}{k-1}, \qquad MS_{\text{群内}} = \frac{SS_{\text{群内}}}{N-k}, \qquad F = \frac{MS_{\text{群間}}}{MS_{\text{群内}}} \]</div>
 <p>自由度が <span class="arithmatex">\( k-1 \)</span> と <span class="arithmatex">\( N-k \)</span> なのは、導出①（第8回）と同じ理由である。群間では全体平均を、群内では各群の平均を、データから計算して使ってしまっている。</p>
-<p>ここが要点である。<strong>帰無仮説（どの群も同じ母集団）が正しいとき、分子と分母はどちらも同じ <span class="arithmatex">\( \sigma^2 \)</span> の不偏推定になる。</strong> 第8回の導出①で見たとおり、自由度で割った二乗和の期待値は <span class="arithmatex">\( \sigma^2 \)</span> だからだ。同じものを2通りに見積もって割り算しているのだから、比は 1 のあたりに来る。</p>
+<p>ここが要点である。<strong>帰無仮説（どの群も母平均が等しい）が正しく、等分散と正規性も満たされているとき、分子と分母はどちらも同じ <span class="arithmatex">\( \sigma^2 \)</span> の不偏推定になる。</strong> 第8回の導出①で見たとおり、自由度で割った二乗和の期待値は <span class="arithmatex">\( \sigma^2 \)</span> だからだ。同じものを2通りに見積もって割り算しているのだから、<strong>1 が比を読むときの目安になる。</strong></p>
+<p>🔴 ただし「<strong>比の期待値が1になる</strong>」わけではない。期待値は割り算の順番を入れ替えられないからで、
+<span class="arithmatex">\( E[MS_{\text{群間}}]=E[MS_{\text{群内}}]=\sigma^2 \)</span> であっても
+<span class="arithmatex">\( E\!\left[\dfrac{MS_{\text{群間}}}{MS_{\text{群内}}}\right]\neq\dfrac{E[MS_{\text{群間}}]}{E[MS_{\text{群内}}]} \)</span> である。
+実際の期待値は <span class="arithmatex">\( df_2/(df_2-2) \)</span> で、1より少し大きい。次の数値で確かめる。</p>
 <p>群に本当の差があると、<span class="arithmatex">\( \bar{x}_i \)</span> どうしが離れるので分子だけが膨らむ。分母は群内の散らばり（この例では<strong>同じ科の種どうしの違い</strong>）のままである。だから <strong>F が大きい＝群間のばらつきが群内の散らばりでは説明しきれない</strong>、となる。</p>
 <p><strong>数値で確かめる</strong>：3科の体重では <span class="arithmatex">\( MS_{\text{群間}} = 13.0433 \)</span>（自由度2）、<span class="arithmatex">\( MS_{\text{群内}} = 0.0859 \)</span>（自由度65）で、比は F = 151.89。また、差のない3群を同じ標本サイズで2万回つくると F の平均は 1.037 となり、理論値 <span class="arithmatex">\( df_2/(df_2-2) = 1.032 \)</span> とほぼ一致する（中央値は 0.698 で、分布が右に裾を引いているため平均より小さい）。</p>
 <div class="admonition note">
@@ -1623,7 +1664,7 @@ ANOVAが言うのは「<strong>どこかに</strong>差がある」だけ。ど�
 </tr>
 <tr>
 <td>F値</td>
-<td><span class="arithmatex">\( MS_{群間} \div MS_{群内} \)</span>。群間のばらつきが群内の何倍か。大きいほど差あり</td>
+<td><span class="arithmatex">\( MS_{群間} \div MS_{群内} \)</span>。群間のばらつきが群内の何倍か。<strong>大きいほど、帰無仮説のもとでは起こりにくい</strong></td>
 </tr>
 <tr>
 <td>F分布</td>
