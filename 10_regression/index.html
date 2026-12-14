@@ -1161,6 +1161,7 @@
 <li><a href="https://colab.research.google.com/github/aonoa68/toukei-1/blob/main/colab/10_regression.ipynb">📓 Colabノートを開く（10_regression.ipynb）</a></li>
 <li><a href="https://moodle.hokusei.ac.jp/mod/assign/view.php?id=990631">📝 課題を提出する（Moodle・第10回）</a></li>
 <li>課題の本文は<strong>このページの末尾</strong>にあります</li>
+<li><a href="https://notebook.google.com/notebook/f51ba22b-db84-4e5a-91d9-020dcfa02e1d">🤖 NotebookLMで復習する</a>（この回の内容をAIに質問できます。約8分の解説動画もあります）</li>
 </ul>
 </div>
 <!-- LINKS:END -->
@@ -1270,16 +1271,26 @@
 </table>
 <p>降水量のANOVAは<strong>3つめ</strong>にあたる。</p>
 </div>
-<div class="admonition info">
-<p class="admonition-title">引用について ―― 6名が上限24点になった</p>
+<div class="admonition danger">
+<p class="admonition-title">🔴 引用について ―― 2名ぶん、こちらの判断を取り消しました（2026年12月15日）</p>
 <p>この回は「<strong>自分のノートが出した数値を最低1つ引用すること</strong>」が条件だった。
-引用のない記述は上限24点とすると課題文に書いてある。<strong>6名がここで止まった。</strong></p>
-<p>惜しかったのは、<strong>自分で計算した値</strong>を引いた人である。</p>
+引用のない記述は、全回共通の基準で<strong>その記述を上限24点</strong>（1つの記述は30点満点）としている。
+はじめ6名をこれで引いたが、<strong>そのうち2名ぶんを取り消した。</strong></p>
+<p>取り消したのは、こう書いた人である。</p>
 <blockquote>
 <p>「6回検定すれば、少なくとも1回有意になる確率は約26.5%」</p>
 </blockquote>
-<p><span class="arithmatex">\( 1-0.95^6 \)</span> を自分で計算している。考え方としては立派だが、<strong>ノートが出した数値ではない。</strong>
-同じ趣旨の値はノートにも出ているので、そちらを並べて引いてほしい。</p>
+<p><span class="arithmatex">\( 1-0.95^6 \)</span> を自分で計算している。これを「ノートの出力ではない」として引いた。
+<strong>だが、ノートのシミュレーションは群数 2・3・5・10（＝検定 1回・3回・10回・45回）しか出さない。</strong>
+B1が聞いているのは <strong>6種類の食品＝検定6回</strong>なので、
+<strong>6回に対応する確率は、ノートのどこにも出てこない。</strong>
+「同じ趣旨の値はノートにも出ている」と最初に書いたのは、<strong>こちらの誤りだった。</strong></p>
+<p>むしろ、<strong>6回に合わせて自分で計算したほうが、この設問に対しては正確である。</strong>
+引用ゲートは「<strong>ノートを動かしてから書く</strong>」ためのものであって、
+<strong>自分で正しく計算した人を減らすためのものではない。</strong></p>
+<p>→ <strong>該当する2名は、その記述を30点に戻した。出し直しは要らない。</strong></p>
+<p>残りの4名は、ノートの数値も自分の計算も本文になかった。こちらはそのままである。
+次は、<strong>ノートに出た数のどれか1つを、文の中に置くこと。</strong></p>
 <p>それから、<strong>テンプレートの【平均①】【F値】【p値】のまま</strong>出した答案が1名、
 <strong>数値を入れる場所が空欄のまま</strong>の答案が1名あった。
 提出する前に、<strong>穴が埋まっているかを一度だけ見返すこと。</strong></p>
@@ -1297,7 +1308,36 @@
 <blockquote>
 <p>「<strong>草食か雑食か</strong>が分かれば、その種の<strong>行動圏の広さ</strong>を予測できるだろうか？」</p>
 </blockquote>
-<p>散布図に直線を引いて予測してみると――<strong>R² = 0.0001</strong>。栄養段階では行動圏をまったく説明できなかった。</p>
+<div class="admonition info">
+<p class="admonition-title">先に定義 ―― 決定係数 <span class="arithmatex">\( R^2 \)</span></p>
+<p>今日は、直線がどれくらい当たっているかを <strong>1つの数</strong>で表す。それが決定係数である。</p>
+<p><strong>決定係数 <span class="arithmatex">\( R^2 \)</span></strong>（coefficient of determination）… 引いた直線が、
+<strong>y のばらつきのうち、どれだけを説明できたか</strong>の割合。<strong>0 から 1</strong> のあいだの数になる。</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\( R^2 \)</span></th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 に近い</strong></td>
+<td>直線がばらつきをよく説明できている。x を知れば y がだいたい当たる</td>
+</tr>
+<tr>
+<td><strong>0 に近い</strong></td>
+<td>直線を引いても説明できていない。<strong>x を知っても y は当たらない</strong></td>
+</tr>
+</tbody>
+</table>
+<p>「ばらつきの何割を説明できたか」と読めばよい。<span class="arithmatex">\( R^2=0.46 \)</span> なら約46%である。
+<strong>式は §2 の導出②で立てる。</strong>いまは割合としてだけ受け取ってほしい。</p>
+<p>🔴 <strong><span class="arithmatex">\( R^2 \)</span> が高いことは、良いモデルであることを意味しない。</strong>これが今日の後半の主題である。</p>
+</div>
+<p>散布図に直線を引いて予測してみると――<strong><span class="arithmatex">\( R^2 = 0.0001 \)</span></strong>。
+<strong>1万分の1</strong>、つまりほとんどゼロである。
+行動圏のばらつきのうち、栄養段階で説明できたぶんは<strong>実質ゼロ</strong>だった。</p>
 <p>では<strong>体重</strong>なら？</p>
 <div class="admonition note">
 <p class="admonition-title">今日も対数で扱う</p>
