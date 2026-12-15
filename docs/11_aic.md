@@ -14,6 +14,7 @@
     - [📓 Colabノートを開く（11_aic.ipynb）](https://colab.research.google.com/github/aonoa68/toukei-1/blob/main/colab/11_aic.ipynb)
     - [📝 課題を提出する（Moodle・第11回）](https://moodle.hokusei.ac.jp/mod/assign/view.php?id=990632)
     - 課題の本文は**このページの末尾**にあります
+    - [🤖 NotebookLMで復習する](https://notebook.google.com/notebook/813f8a2e-0e2d-47e7-b24c-ae4dea6fbd58)（この回の内容をAIに質問できます。8分3秒の解説動画もあります）
 <!-- LINKS:END -->
 
 !!! tip "考え方をガイドで確かめる"
