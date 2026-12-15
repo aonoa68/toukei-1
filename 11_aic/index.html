@@ -1086,7 +1086,7 @@
 <ul>
 <li>過学習（手元に合わせすぎて未知データに弱くなる）を説明できる</li>
 <li>AICの考え方（当てはまり ＋ 複雑さのペナルティ）を理解し、モデル比較に使える</li>
-<li>「R²最大のモデル」と「AIC最小のモデル」が違うことを知る</li>
+<li>「R²最大のモデル」と「AIC最小のモデル」は<strong>一致するとは限らない</strong>ことを知る</li>
 <li><strong>発展</strong>：<span class="arithmatex">\( -2\log L \)</span> がなぜ残差平方和で書けるのかを導き、ペナルティ <span class="arithmatex">\( 2k \)</span> が何を補正しているかを説明できる</li>
 </ul>
 <p>到達目標との対応：<strong>G4（AICでモデル選択）</strong>。</p>
@@ -1100,12 +1100,14 @@
 <h2 id="1">1. 過学習を、目で見る<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>データを <strong>訓練用（7割）</strong> と <strong>テスト用（3割）</strong> に分ける。訓練用だけでモデルを作り、見せていないテスト用でどれだけ予測できるかを測る。本物の変数に「でたらめ列」を足していくと：</p>
 <ul>
-<li><strong>訓練R²</strong>（手元への当てはまり）：でたらめを足すほど <strong>上がり続ける</strong>（でたらめ0本で 0.748、20本で 0.809）</li>
-<li><strong>テスト誤差 RMSE</strong>（未知データの予測のズレ・小さいほど良い）：でたらめを足すほど <strong>悪化していく</strong>（0.474 → 0.541）</li>
+<li><strong>訓練R²</strong>（手元への当てはまり）：でたらめを足しても <strong>下がらない</strong>（でたらめ0本で 0.748、20本で 0.809）。
+  同じ訓練データに説明変数を足すのだから、<strong>原理として下がりようがない</strong>（第10回）。</li>
+<li><strong>テスト誤差 RMSE</strong>（未知データの予測のズレ・小さいほど良い）：<strong>今回の実験では、全体として悪化した</strong>（0.474 → 0.541）。
+  一本ごとに必ず悪化するわけではない。たまたま当たる列もある。</li>
 </ul>
 <div class="admonition danger">
 <p class="admonition-title">これが過学習</p>
-<p>当てはまり（訓練R²）は上がり続けるのに、予測（テスト誤差）は悪化していく。
+<p>当てはまり（訓練R²）は下がらないのに、予測（テスト誤差）のほうは悪化していく。
 手元のデータに合わせすぎて、未知のデータに弱くなる。
 <strong>「当てはまりの良さ（R²）」と「予測の良さ」は別物。R²を最大化してはいけない。</strong></p>
 </div>
@@ -1117,10 +1119,14 @@
 <p>下の式には、この授業でまだ名前を与えていない量が入っている。<strong>先に置いておく。</strong></p>
 <ul>
 <li><strong>尤度 <span class="arithmatex">\(L\)</span></strong> … そのモデルのもとで、<strong>手元のデータが得られる確率密度</strong>。
-  モデルがデータをよく言い当てているほど大きい。
-  式の第1項に出てくる「<strong>当てはまりの良さ</strong>」の正体がこれである。</li>
+  モデルがデータをよく言い当てているほど大きい。</li>
 <li><strong>対数尤度 <span class="arithmatex">\(\log L\)</span></strong> … 尤度の対数。観測が独立なら尤度は各観測の確率密度の<strong>積</strong>になるので、
-  対数を取って<strong>和</strong>に直してから使う（第2回でやった「積は対数で和になる」）。</li>
+  対数を取って<strong>和</strong>に直してから使う（対数を取ると積は和になる、という指数・対数の性質）。
+  🔴 <strong>下の式の第1項に入るのは <span class="arithmatex">\(L\)</span> ではなく <span class="arithmatex">\(\log L\)</span> である。</strong>
+  「当てはまりの良さ」の正体はこの <span class="arithmatex">\(\log L\)</span> のほうで、<span class="arithmatex">\(-2\log L\)</span> は<strong>小さいほど当てはまりが良い</strong>
+  （だから <span class="arithmatex">\(-2\log L\)</span> 全体を「当てはまりの<strong>悪さ</strong>」と呼ぶこともある。課題A2はこの言い方をしている）。
+  🔴 <strong>ここでの <span class="arithmatex">\(\log\)</span> は自然対数</strong>（底 <span class="arithmatex">\(e\)</span>。Python では <code>np.log</code>）。
+  関数電卓や Excel の <code>LOG</code>（常用対数）で計算すると、ノートの数字と合わない。</li>
 <li><strong>パラメータの数 <span class="arithmatex">\(k\)</span></strong> … そのモデルが<strong>データから推定した数値の個数</strong>。</li>
 </ul>
 <p>🔴 <strong><span class="arithmatex">\(k\)</span> は「説明変数の本数」ではない。</strong>回帰なら<strong>切片も1つのパラメータ</strong>なので、
@@ -1157,13 +1163,17 @@
 <p>教科書には「正規回帰なら誤差の分散 <span class="arithmatex">\(\sigma^2\)</span> も推定しているので <span class="arithmatex">\(k = p + 2\)</span>」と
 書いてあるものもある。<strong>流儀が2つある</strong>ところで、今日使う <code>statsmodels</code> は
 <span class="arithmatex">\(\sigma^2\)</span> を数えない（<span class="arithmatex">\(k = p + 1\)</span>）。</p>
-<p><strong>どちらでも結論は変わらない。</strong>同じ流儀で全モデルを計算するかぎり、
+<p><strong>どちらでも結論は変わらない</strong>（<strong>同じ正規回帰モデルどうしを、同じ流儀で比べるかぎり</strong>）。
 AICは全部そろって2ずれるだけで、<strong>モデル間の差は1も動かない</strong>（第3節で見るとおり
 AICは差でしか意味を持たない）。ただし<strong>手計算とノートの数字を突き合わせるときは、
-どちらの流儀かを揃えること。</strong></p>
+どちらの流儀かを揃えること。</strong>
+別の分布族（ポアソン回帰など）と比べるときや、小標本用の AICc を使うときは、
+<span class="arithmatex">\( k \)</span> の数え方そのものが結果に効いてくる。</p>
 </details>
 </div>
 <div class="arithmatex">\[ \text{AIC} = \underbrace{-2 \times (\text{当てはまりの良さ})}_{\text{良いほど小}} + \underbrace{2 \times (\text{パラメータの数})}_{\text{複雑さのペナルティ}} \]</div>
+<p>記号で書けば、こうである。<strong>手で計算するときは必ずこちらを使うこと。</strong></p>
+<div class="arithmatex">\[ \text{AIC} \;=\; -2\log L \;+\; 2k \]</div>
 <ul>
 <li>当てはまりが良いほど第1項が小さい（AIC下がる）</li>
 <li><strong>パラメータを増やすほど</strong>第2項が大きい（AIC上がる＝ペナルティ）</li>
@@ -1177,20 +1187,64 @@ AICは差でしか意味を持たない）。ただし<strong>手計算とノー
 <div class="arithmatex">\[ f(y_i) \;=\; \frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{e_i^{\,2}}{2\sigma^2}\right), \qquad e_i = y_i - \hat{y}_i \]</div>
 <p>観測が独立なら尤度はこれらの<strong>積</strong>になる。対数を取ると積は和に変わるので、</p>
 <div class="arithmatex">\[ \log L \;=\; -\frac{n}{2}\log(2\pi) \;-\; \frac{n}{2}\log \sigma^2 \;-\; \frac{1}{2\sigma^2}\sum_{i=1}^{n} e_i^{\,2} \]</div>
-<p>ここで <span class="arithmatex">\( \sigma^2 \)</span> を、データから推定した値 <span class="arithmatex">\( \hat{\sigma}^2 = RSS/n \)</span>（<span class="arithmatex">\( RSS=\sum e_i^{\,2} \)</span> は残差平方和）で置き換える。すると最後の項はちょうど <span class="arithmatex">\( -n/2 \)</span> という定数になり、</p>
+<p>ここで <span class="arithmatex">\( \sigma^2 \)</span> を、データから推定した値 <span class="arithmatex">\( \hat{\sigma}^2 = RSS/n \)</span>（<span class="arithmatex">\( RSS=\sum e_i^{\,2} \)</span> は残差平方和）で置き換える。
+🔴 <strong>分母が <span class="arithmatex">\( n-1 \)</span> ではなく <span class="arithmatex">\( n \)</span> なのは、これが最尤推定値だから</strong>である。
+第8回で出した不偏分散（<span class="arithmatex">\( n-1 \)</span> で割る）とは別物で、ここでは <span class="arithmatex">\( \log L \)</span> を最大にする値を使う。すると最後の項はちょうど <span class="arithmatex">\( -n/2 \)</span> という定数になり、</p>
 <div class="arithmatex">\[ -2\log L \;=\; n\log\!\left(\frac{RSS}{n}\right) \;+\; n\bigl(\log 2\pi + 1\bigr) \]</div>
 <p>右辺の第2項は n だけで決まる。<strong>同じデータで比べるかぎり、どのモデルでも同じ値</strong>なので、モデル間の差を取ると消えてしまう。残るのは <span class="arithmatex">\( n\log(RSS/n) \)</span> だけである。</p>
-<p><strong>これが、当てはまりの良さを残差平方和で測ってよい理由</strong>だ。RSS が小さいほど <span class="arithmatex">\( -2\log L \)</span> が小さく、AIC も小さくなる。第10回の最小二乗法（RSS を最小にする）と、ここでの最尤法が、正規分布の仮定のもとで同じものになっていることも見てとれる。</p>
+<p><strong>これが、当てはまりの良さを残差平方和で測ってよい理由</strong>だ。第10回の最小二乗法（RSS を最小にする）と、ここでの最尤法が、正規分布の仮定のもとで同じものになっていることも見てとれる。</p>
+<p>🔴 <strong>ただし「RSS が小さい → AIC も小さい」とは言えない。</strong>
+RSS が小さいほど <span class="arithmatex">\( -2\log L \)</span> は小さくなる。<strong>パラメータ数が同じなら</strong>、AIC も小さくなる。
+だがパラメータが増えた場合は、ペナルティ <span class="arithmatex">\( 2k \)</span> との差し引きで決まる。</p>
 <p><strong>数値で確かめる</strong>：M2（体重+集団+密度、n=137）で、統計ソフトが出す対数尤度から計算した <span class="arithmatex">\( -2\log L \)</span> は 176.1602。RSS から上の式で手計算しても 176.1602 で、一致する。</p>
+<p>M2 と M3（でたらめ10本入り）を、この式で分解して並べるとこうなる。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">M2</th>
+<th style="text-align: right;">M3</th>
+<th style="text-align: right;">差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RSS</td>
+<td style="text-align: right;">29.019</td>
+<td style="text-align: right;">25.728</td>
+<td style="text-align: right;"><strong>−3.291</strong>（当てはまりは良くなった）</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\( -2\log L = n\log(RSS/n) + \text{定数} \)</span></td>
+<td style="text-align: right;">176.160</td>
+<td style="text-align: right;">159.672</td>
+<td style="text-align: right;"><strong>−16.488</strong></td>
+</tr>
+<tr>
+<td>ペナルティ <span class="arithmatex">\( 2k \)</span></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;"><strong>+20</strong></td>
+</tr>
+<tr>
+<td><strong>AIC</strong></td>
+<td style="text-align: right;"><strong>184.160</strong></td>
+<td style="text-align: right;"><strong>187.672</strong></td>
+<td style="text-align: right;"><strong>+3.512</strong>（悪くなった）</td>
+</tr>
+</tbody>
+</table>
+<p>当てはまりは 16.488 ぶん良くなったのに、ペナルティが 20 増えたので、差し引き 3.512 だけ AIC は悪化した。
+<strong>AIC はこの引き算そのものである。</strong></p>
 <div class="admonition note">
 <p class="admonition-title">この式は『誤差が正規分布』を使っている</p>
 <p><span class="arithmatex">\( -2\log L = n\log(RSS/n) + \text{定数} \)</span> という形になるのは、誤差を正規分布と仮定したからである。別の分布を仮定すれば、当てはまりの測り方も変わる。AIC そのものは正規分布に限らず使えるが、そのときの <span class="arithmatex">\( \log L \)</span> は<strong>その分布で計算し直す</strong>必要がある。</p>
 </div>
-<p><strong>使った数学</strong>：指数関数と対数の性質（微I）。独立な事象の確率の積（統計学Ⅱ 第2回）。</p>
+<p><strong>使った数学</strong>：指数関数と対数の性質（微I）。独立な事象の確率は掛け算になること（<strong>統計学Ⅱ</strong>の第2回でやった。統計学Ⅰだけを取っている人は、「独立なら確率は掛け算」とだけ覚えておけばよい）。</p>
 </details>
 <h3 id="2-2k">導出②：ペナルティ <span class="arithmatex">\( 2k \)</span> は、何を補正しているのか<a class="headerlink" href="#2-2k" title="Permanent link">&para;</a></h3>
 <p>本当に知りたいのは「<strong>まだ見ていないデータ</strong>にどれだけ当たるか」である。ところが手元にあるのは1組のデータだけで、そこからパラメータを推定し、<strong>その同じデータで</strong>当てはまりを測っている。</p>
-<p>このやり方では、当てはまりは必ず<strong>実力より良く出る</strong>。推定の段階で、そのデータにたまたま乗っていた偶然のでこぼこにまで合わせてしまうからだ。パラメータが多いほど、合わせられる余地は増える。第10回で、でたらめな乱数を足すだけで <span class="arithmatex">\( R^2 \)</span> が上がったのは、これが起きていたからである。</p>
+<p>このやり方では、当てはまりは<strong>平均してみれば（期待値としては）必ず実力より良く出る</strong>。推定の段階で、そのデータにたまたま乗っていた偶然のでこぼこにまで合わせてしまうからだ。1回いちどの結果が必ずそうなるという意味ではない。下の数値実験で40万回も繰り返しているのは、これが<strong>平均についての話</strong>だからである。パラメータが多いほど、合わせられる余地は増える。第10回で、でたらめな乱数を足すだけで <span class="arithmatex">\( R^2 \)</span> が上がったのは、これが起きていたからである。</p>
 <div class="arithmatex">\[ \underbrace{-2\log L(\hat{\theta})}_{\text{手元での当てはまり（楽観的）}} \;\approx\; \underbrace{\text{未知データでの当てはまり}}_{\text{本当に知りたい量}} \;-\; \underbrace{2k}_{\text{楽観のぶん}} \]</div>
 <p><strong>この「楽観のぶん」が、なぜちょうど <span class="arithmatex">\( 2k \)</span> なのか。</strong>
 いちばん簡単な場合（<strong>平均だけを推定する、<span class="arithmatex">\( k=1 \)</span></strong>）なら、<strong>この授業で既に出した2つの式だけ</strong>で最後まで出せる。</p>
@@ -1247,6 +1301,11 @@ AICは差でしか意味を持たない）。ただし<strong>手計算とノー
 パラメータを1つ増やすごとに、<strong>手元側は <span class="arithmatex">\( \sigma^2 \)</span> 下がり、未知側は <span class="arithmatex">\( \sigma^2 \)</span> 上がる</strong>。
 合わせて1つにつき <span class="arithmatex">\( 2\sigma^2 \)</span>、<span class="arithmatex">\( k \)</span> 個で <span class="arithmatex">\( 2k\sigma^2 \)</span>。
 だから <span class="arithmatex">\( -2\log L \)</span> の尺度では <strong><span class="arithmatex">\( 2k \)</span></strong> になる。</p>
+<p>🔴 <strong>この形が成り立つには、条件がある。</strong>
+① 真の平均構造が線形モデルで表せる、② 誤差が独立で等分散、
+③ <strong>説明変数の値はそのままにして、目的変数だけを取り直す</strong>、
+④ <span class="arithmatex">\( k \)</span> は独立に推定できる係数の個数。
+特に③が効く。説明変数まで新しく引き直すような予測では、そのぶんの誤差がさらに乗る。</p>
 </div>
 </div>
 <p><strong>数値で確かめる</strong>：<span class="arithmatex">\( n=20,\ \sigma=2 \)</span> で、手元データと未知データを別々に作って40万回ずつ試した。</p>
@@ -1308,10 +1367,7 @@ AICは差でしか意味を持たない）。ただし<strong>手計算とノー
 手元側が下がり、未知側が上がり、その和がパラメータ数に比例する。</p>
 <p>「標本が大きいとき」の近似なので、<strong>n が小さいと補正が足りない</strong>。そのときは AICc という修正版を使う。</p>
 </div>
-<div class="admonition note">
-<p class="admonition-title">k に分散 <span class="arithmatex">\( \sigma^2 \)</span> を数えるかどうか</p>
-<p>パラメータ数 k に、切片や傾きだけでなく誤差分散 <span class="arithmatex">\( \sigma^2 \)</span> を数えるかは流儀が分かれ、統計ソフトによって AIC の値が 2 だけずれることがある。ただし <span class="arithmatex">\( \sigma^2 \)</span> はどのモデルにも1つずつあるので、<strong>同じ流儀で揃えて比べるかぎり、モデル間の差は変わらない</strong>。AIC を差で読む（次節）のは、こうした事情のためでもある。</p>
-</div>
+<p>（<span class="arithmatex">\( k \)</span> に誤差分散 <span class="arithmatex">\( \sigma^2 \)</span> を数えるかどうかは、第2節の冒頭で触れたとおり流儀が分かれる。AIC を差で読むのは、こうした事情のためでもある。）</p>
 <p><strong>使った数学</strong>：期待値の線形性（第6回 導出①）、<span class="arithmatex">\( \mathbb{E}[\sum(y_i-\bar{y})^2]=(n-1)\sigma^2 \)</span>（第8回 導出①）、<span class="arithmatex">\( \mathrm{Var}[\bar{y}]=\sigma^2/n \)</span>（第6回 導出①）。<strong>新しい道具は使っていない。</strong></p>
 <h3 id="3">3つのモデルを比べる<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
 <table>
@@ -1349,18 +1405,142 @@ AICは差でしか意味を持たない）。ただし<strong>手計算とノー
 <li>M1→M2：本物の変数（集団サイズ・個体群密度）を足したらAICは 281 → 184 と大きく<strong>下がった</strong>（役立つ変数は歓迎）</li>
 <li>M2→M3：でたらめを足したらR²は上がったがAICは 184 → 188 と<strong>上がった</strong>（中身のない複雑さは罰する）</li>
 </ul>
-<p>AICは「R²の罠」に引っかからず、過学習しないモデルを選んでくれる。</p>
+<p>AICは「R²の罠」には引っかからない。<strong>ただし、過学習を完全に防げるわけではない。</strong></p>
+<details class="danger" open="open">
+<summary>このデータ自身が反例になっている ―― でたらめを1本だけ足すと、AICは良くなる</summary>
+<p>上の M3 は、でたらめを<strong>10本</strong>足したものだった。では<strong>1本だけ</strong>ならどうなるか。
+同じデータ・同じ乱数（ノートの <code>でたらめ0</code> の列）で計算すると ――</p>
+<table>
+<thead>
+<tr>
+<th>モデル</th>
+<th style="text-align: right;"><span class="arithmatex">\(k\)</span></th>
+<th style="text-align: right;">R²</th>
+<th style="text-align: right;">RSS</th>
+<th style="text-align: right;">AIC</th>
+<th style="text-align: right;">M2 との差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M2 体重+集団+密度</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.746</td>
+<td style="text-align: right;">29.019</td>
+<td style="text-align: right;">184.160</td>
+<td style="text-align: right;">―</td>
+</tr>
+<tr>
+<td><strong>M2 ＋ でたらめ1本</strong></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.754</td>
+<td style="text-align: right;">28.089</td>
+<td style="text-align: right;"><strong>181.698</strong></td>
+<td style="text-align: right;">🔴 <strong>−2.462</strong></td>
+</tr>
+<tr>
+<td>M2 ＋ でたらめ2本</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.754</td>
+<td style="text-align: right;">28.040</td>
+<td style="text-align: right;">183.462</td>
+<td style="text-align: right;">−0.698</td>
+</tr>
+<tr>
+<td>M2 ＋ でたらめ5本</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.762</td>
+<td style="text-align: right;">27.126</td>
+<td style="text-align: right;">184.917</td>
+<td style="text-align: right;">+0.757</td>
+</tr>
+<tr>
+<td>M3 M2 ＋ でたらめ10本</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">0.775</td>
+<td style="text-align: right;">25.728</td>
+<td style="text-align: right;">187.672</td>
+<td style="text-align: right;">+3.512</td>
+</tr>
+</tbody>
+</table>
+<p>🔴 <strong>でたらめを1本足すと、AICは 2.46 も良くなってしまう。</strong>
+この列は行動圏とは何の関係もない乱数である。にもかかわらず、たまたま
+ペナルティの 2 を上回るだけ RSS を下げたので、AIC は「入れたほうが良い」と答える。</p>
+<p><strong>AICは「偶然よく当たった無意味な変数」までは見抜けない。</strong>
+AICがやっているのは、パラメータを増やしたぶんの<strong>平均的な</strong>楽観を差し引くこと
+（導出②の <span class="arithmatex">\( 2k \)</span> は期待値の話だった）であって、
+1回いちどのデータで偶然が味方したかどうかは分からない。</p>
+<p>だから正しい言い方はこうなる ――
+<strong>AICは「変数を増やせば必ず良くなる」というR²の罠は断つ。だが「AICが最小だから正しい変数だ」とは言えない。</strong>
+ここでも効くのは第1回からの原則で、<strong>変数を入れる理由は、データではなく中身から来なければならない。</strong>
+集団サイズと個体群密度を入れたのは、行動圏と関係があると考える理由があったからである。
+<code>でたらめ0</code> にはその理由がない。</p>
+</details>
 <hr />
 <h2 id="3-aic">3. AICの使い方の作法<a class="headerlink" href="#3-aic" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>AICは相対指標</strong>。<strong>絶対値そのものに意味はない</strong>（184.2という数字単体は何も語らない）。<strong>モデル間の差</strong>で比べる。</li>
-<li>差が大きいほど優劣は明確（目安：差が2以上で意味あり、10以上で決定的）。今回の M2 と M3 の差は 3.5 なので「M2のほうが良い」と言える程度、M1 と M2 の差は 97 でこちらは決定的である。</li>
-<li>比べるモデルは<strong>同じデータ・同じ目的変数</strong>で作ること。</li>
+<li>
+<p>差が大きいほど優劣は明確。<strong>どこから「意味のある差」とみなすかは経験的な目安</strong>で、よく引かれるのは Burnham &amp; Anderson の次の区分である。今回の M2 と M3 の差は 3.5 なので「M2のほうが良い」と言える程度、M1 と M2 の差は 97 でこちらは決定的である。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">AICの差 <span class="arithmatex">\( \Delta \)</span></th>
+<th>そのモデルへの支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0〜2</td>
+<td><strong>十分な支持がある</strong>（どちらとも決めかねる）</td>
+</tr>
+<tr>
+<td style="text-align: right;">4〜7</td>
+<td>支持がかなり弱い</td>
+</tr>
+<tr>
+<td style="text-align: right;">10超</td>
+<td>ほとんど支持されない</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>比べるモデルは<strong>同じデータ・同じ目的変数</strong>で作ること。</p>
+</li>
 <li>AICが小さい＝予測が良いの見積もりであって、<strong>真のモデルを当てる保証ではない</strong>。候補の中での相対的ベスト。</li>
 </ul>
 <h3 id="3210">導出③：「差が2」「差が10」は、どこから来た数字か<a class="headerlink" href="#3210" title="Permanent link">&para;</a></h3>
-<p>「差が2以上で意味あり」の <strong>2 は、経験則ではない。AICの式から出てくる数である。</strong>
-そして「AICは差でしか意味を持たない」という作法も、式から出る。</p>
+<p>上の区分そのものは<strong>経験則</strong>である。ただし「2」という数字がなぜ選ばれたかには、<strong>式から出てくる根拠</strong>がある。
+そして「AICは差でしか意味を持たない」という作法のほうは、完全に式から出る。
+<strong>どこまでが式で、どこからが経験則なのかを、はっきり分けておく。</strong></p>
+<table>
+<thead>
+<tr>
+<th>言っていること</th>
+<th>位置づけ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>パラメータを1個増やすと、ペナルティがちょうど2増える</td>
+<td>🔵 <strong>AICの定義から出る</strong></td>
+</tr>
+<tr>
+<td>AICは絶対値でなく差で読む</td>
+<td>🔵 <strong>AICの定義から出る</strong>（下の3段目）</td>
+</tr>
+<tr>
+<td>差が2以内なら、どちらにも十分な支持がある</td>
+<td>🟡 <strong>経験則</strong></td>
+</tr>
+<tr>
+<td>差が10を超えたら、ほとんど支持されない</td>
+<td>🟡 <strong>経験則</strong></td>
+</tr>
+</tbody>
+</table>
 <div class="admonition tip">
 <p class="admonition-title">下のボタンで、1行ずつ送れる</p>
 <p>6段ある。使うのは <span class="arithmatex">\(\log\)</span> と <span class="arithmatex">\(\exp\)</span> の性質だけで、<strong>新しい道具は出てこない。</strong></p>
@@ -1384,7 +1564,7 @@ AIC が小さいモデルほど、この値が大きい。</p>
 <p><strong>2つのモデルで比を取った。</strong><span class="arithmatex">\(e^{a}/e^{b}=e^{a-b}\)</span> である。</p>
 <p>🔴 <strong>ここで、AICの絶対値が消えた。</strong>残ったのは差 <span class="arithmatex">\(\Delta_i\)</span> だけである。
 184.2 という数字そのものに意味がないのは、このためである。
-<span class="arithmatex">\(-2\log L\)</span> に含まれる定数項（第4節の導出①で消した <span class="arithmatex">\(n\log 2\pi\)</span> など）も、同じ理由で比には出てこない。</p>
+<span class="arithmatex">\(-2\log L\)</span> に含まれる定数項（第2節の導出①で消した <span class="arithmatex">\(n\log 2\pi\)</span> など）も、同じ理由で比には出てこない。</p>
 </div>
 <div>
 <div class="arithmatex">\[ w_i \;=\; \frac{\exp(-\Delta_i/2)}{\sum_j \exp(-\Delta_j/2)} \]</div>
@@ -1430,8 +1610,12 @@ AIC が小さいモデルほど、この値が大きい。</p>
 <blockquote>
 <p><strong><span class="arithmatex">\(\Delta=2\)</span> は「パラメータ1個の値段」である。</strong></p>
 </blockquote>
-<p>差がちょうど2というのは、<strong>当てはまりは同じで、パラメータが1個多いだけ</strong>のモデル、という意味になる。
-だから「差が2以上」は、<strong>無意味な変数を1本足しただけでは届かない線</strong>として選ばれている。</p>
+<p>🔴 <strong>ただし、逆は言えない。</strong>「差がちょうど2 ＝ 当てはまりは同じでパラメータが1個多い」ではない。
+<strong>パラメータ数が同じままでも、<span class="arithmatex">\(-2\log L\)</span> が2違えばAICは2違う。</strong><span class="arithmatex">\(\Delta=2\)</span> という値だけからは、
+それが「複雑さの差」なのか「当てはまりの差」なのかは分からない。</p>
+<p>ここから言えるのは、<strong>「2」という目安の数字が、パラメータ1個ぶんの値段と同じ大きさだ</strong>という一点である。
+だから「差が2以内なら決めかねる」という経験則には、<strong>値段1個ぶんも違わないのだから</strong>という読み方ができる。
+しかし <strong>それ以上のことを「2」に読み込んではいけない。</strong></p>
 </div>
 <div>
 <div class="arithmatex">\[ e^{-10/2} \;=\; e^{-5} \;=\; 0.0067 \qquad(\text{重みにして }0.7\%) \]</div>
@@ -1467,8 +1651,12 @@ AICは<strong>差</strong>で比べる相対指標で、複雑さには<strong>�
 <td>R²最大化はダメ。狙うのは未知データの予測</td>
 </tr>
 <tr>
+<td>AICの限界</td>
+<td>偶然よく当たった無意味な変数までは見抜けない（上の反例）</td>
+</tr>
+<tr>
 <td>AIC</td>
-<td>−2×当てはまり ＋ 2×パラメータ数。小さいほど良い</td>
+<td>−2×<strong>最大対数尤度</strong> ＋ 2×パラメータ数。小さいほど良い</td>
 </tr>
 <tr>
 <td>オッカムの剃刀</td>
@@ -1481,7 +1669,7 @@ AICは<strong>差</strong>で比べる相対指標で、複雑さには<strong>�
 </tbody>
 </table>
 <blockquote>
-<p><strong>R²最大のモデルとAIC最小のモデルは違う。</strong>
+<p><strong>R²最大のモデルとAIC最小のモデルは、一致するとは限らない。</strong>
 良いモデルは「当てはまり」ではなく「当てはまりと複雑さのバランス」で選ぶ。
 <strong>手元のデータによく合う説明ほど正しく思える ―― これが第1回の確証バイアスの、モデル選択における現れ方である。AICは「単純なほうを選べ」という規律を、好みではなく数式で与える。</strong></p>
 </blockquote>
@@ -1503,7 +1691,7 @@ AICは<strong>差</strong>で比べる相対指標で、複雑さには<strong>�
 <li>(イ) 当てはまりの良さだけを表す指標で、大きいほど良いモデルだといえる</li>
 <li>(ウ) 決定係数 R² を別の書き方にしたもので、値も対応している</li>
 </ul>
-<p><strong>A3.</strong> 3モデルで R²最大は「M3（でたらめ入り）」、AIC最小は「M2」だった。<strong>採用すべき</strong>モデルは？</p>
+<p><strong>A3.</strong> 3モデルで R²最大は「M3（でたらめ入り）」、AIC最小は「M2」だった。<strong>AICを基準に選ぶ</strong>と、どのモデルになるか。</p>
 <ul>
 <li>(ア) R²が最大の M3　(イ) AICが最小の M2　(ウ) 変数が最も多い M3</li>
 </ul>
@@ -1525,7 +1713,10 @@ AICは<strong>差</strong>で比べる相対指標で、複雑さには<strong>�
 <p><strong>B2.（30点）</strong> 「変数はとにかくたくさん入れたほうが良いモデルになる」という考えは、なぜ間違いか。今日見た<strong>過学習</strong>（当てはまりと予測の食い違い）と、<strong>AICのペナルティ</strong>の両方を使って説明しなさい。あわせて「オッカムの剃刀」が何を言っているかにも触れること。</p>
 <blockquote>
 <p>目安：B1・B2あわせて350〜550字。<strong>自分の言葉</strong>で書くこと。</p>
-<p><strong>字数は目安です。多少の過不足で減点はしません。</strong>見るのは、設問が挙げた要素（上の箇条書き）が書けているかどうかです。ただし要素が抜けていれば、その分は引きます。</p>
+<p><strong>字数は目安です。多少の過不足で減点はしません。</strong>見るのは、設問が挙げた要素 ――
+B1 なら「過学習」「AICによる判断」「どう判断すべきか」、
+B2 なら「過学習（当てはまりと予測の食い違い）」「AICのペナルティ」「オッカムの剃刀」――
+が書けているかどうかです。ただし要素が抜けていれば、その分は引きます。</p>
 </blockquote>
 <div class="admonition abstract">
 <p class="admonition-title">次回予告</p>
