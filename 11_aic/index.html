@@ -1093,16 +1093,16 @@
 <hr />
 <h2 id="0">0. フック<a class="headerlink" href="#0" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p>変数を増やせば R² は上がり続ける（第10回）。
+<p>変数を増やしても R² は下がらない（第10回）。
 じゃあ思いつく変数を全部入れればいい？　それで“未来”は当たるの？</p>
 </blockquote>
 <hr />
 <h2 id="1">1. 過学習を、目で見る<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>データを <strong>訓練用（7割）</strong> と <strong>テスト用（3割）</strong> に分ける。訓練用だけでモデルを作り、見せていないテスト用でどれだけ予測できるかを測る。本物の変数に「でたらめ列」を足していくと：</p>
 <ul>
-<li><strong>訓練R²</strong>（手元への当てはまり）：でたらめを足しても <strong>下がらない</strong>（でたらめ0本で 0.748、20本で 0.809）。
+<li><strong>訓練R²</strong>（手元への当てはまり）：でたらめを足しても <strong>下がらない</strong>（でたらめ0本で 0.748、20本で 0.808）。
   同じ訓練データに説明変数を足すのだから、<strong>原理として下がりようがない</strong>（第10回）。</li>
-<li><strong>テスト誤差 RMSE</strong>（未知データの予測のズレ・小さいほど良い）：<strong>今回の実験では、全体として悪化した</strong>（0.474 → 0.541）。
+<li><strong>テスト誤差 RMSE</strong>（未知データの予測のズレ・小さいほど良い）：<strong>今回の実験では、全体として悪化した</strong>（0.474 → 0.531）。
   一本ごとに必ず悪化するわけではない。たまたま当たる列もある。</li>
 </ul>
 <div class="admonition danger">
@@ -1126,7 +1126,10 @@
   「当てはまりの良さ」の正体はこの <span class="arithmatex">\(\log L\)</span> のほうで、<span class="arithmatex">\(-2\log L\)</span> は<strong>小さいほど当てはまりが良い</strong>
   （だから <span class="arithmatex">\(-2\log L\)</span> 全体を「当てはまりの<strong>悪さ</strong>」と呼ぶこともある。課題A2はこの言い方をしている）。
   🔴 <strong>ここでの <span class="arithmatex">\(\log\)</span> は自然対数</strong>（底 <span class="arithmatex">\(e\)</span>。Python では <code>np.log</code>）。
-  関数電卓や Excel の <code>LOG</code>（常用対数）で計算すると、ノートの数字と合わない。</li>
+  関数電卓や Excel の <code>LOG</code>（常用対数）で計算すると、ノートの数字と合わない。
+  なお、AICに入れる <span class="arithmatex">\(\log L\)</span> は、パラメータを<strong>推定値に置き換えたときの値</strong>である
+  （<span class="arithmatex">\(\log L\)</span> を最も大きくする値を入れるので、<strong>最大対数尤度</strong>とも呼ぶ。
+  導出②で <span class="arithmatex">\(-2\log L(\hat{\theta})\)</span> と書いているのはこの意味）。</li>
 <li><strong>パラメータの数 <span class="arithmatex">\(k\)</span></strong> … そのモデルが<strong>データから推定した数値の個数</strong>。</li>
 </ul>
 <p>🔴 <strong><span class="arithmatex">\(k\)</span> は「説明変数の本数」ではない。</strong>回帰なら<strong>切片も1つのパラメータ</strong>なので、
@@ -1466,11 +1469,16 @@ RSS が小さいほど <span class="arithmatex">\( -2\log L \)</span> は小さ�
 </table>
 <p>🔴 <strong>でたらめを1本足すと、AICは 2.46 も良くなってしまう。</strong>
 この列は行動圏とは何の関係もない乱数である。にもかかわらず、たまたま
-ペナルティの 2 を上回るだけ RSS を下げたので、AIC は「入れたほうが良い」と答える。</p>
+<strong><span class="arithmatex">\( -2\log L \)</span> が 4.462 も下がった</strong>。ペナルティは 2 しか増えないので、
+差し引き 2.462 だけ AIC が小さくなり、AIC は「入れたほうが良い」と答える。</p>
+<p>🔴 <strong>ペナルティの 2 と比べるのは、RSS の減少ではなく <span class="arithmatex">\( -2\log L \)</span> の減少である。</strong>
+この例で RSS は 29.019 → 28.089 と 0.930 しか減っていない。
+それが <span class="arithmatex">\( -2\log L \)</span> では 4.462 の減少になる（<span class="arithmatex">\( n\log(RSS/n) \)</span> を通すため）。
+<strong>RSS の減り幅をそのまま 2 と比べてはいけない。</strong></p>
 <p><strong>AICは「偶然よく当たった無意味な変数」までは見抜けない。</strong>
 AICがやっているのは、パラメータを増やしたぶんの<strong>平均的な</strong>楽観を差し引くこと
 （導出②の <span class="arithmatex">\( 2k \)</span> は期待値の話だった）であって、
-1回いちどのデータで偶然が味方したかどうかは分からない。</p>
+1回のデータで偶然が味方したかどうかは分からない。</p>
 <p>だから正しい言い方はこうなる ――
 <strong>AICは「変数を増やせば必ず良くなる」というR²の罠は断つ。だが「AICが最小だから正しい変数だ」とは言えない。</strong>
 ここでも効くのは第1回からの原則で、<strong>変数を入れる理由は、データではなく中身から来なければならない。</strong>
@@ -1512,7 +1520,7 @@ AICがやっているのは、パラメータを増やしたぶんの<strong>平
 <li>AICが小さい＝予測が良いの見積もりであって、<strong>真のモデルを当てる保証ではない</strong>。候補の中での相対的ベスト。</li>
 </ul>
 <h3 id="3210">導出③：「差が2」「差が10」は、どこから来た数字か<a class="headerlink" href="#3210" title="Permanent link">&para;</a></h3>
-<p>上の区分そのものは<strong>経験則</strong>である。ただし「2」という数字がなぜ選ばれたかには、<strong>式から出てくる根拠</strong>がある。
+<p>上の区分そのものは<strong>経験則</strong>である。ただし「2」という数字は、<strong>パラメータ1個ぶんのペナルティと同じ大きさ</strong>になっている。
 そして「AICは差でしか意味を持たない」という作法のほうは、完全に式から出る。
 <strong>どこまでが式で、どこからが経験則なのかを、はっきり分けておく。</strong></p>
 <table>
@@ -1606,16 +1614,18 @@ AIC が小さいモデルほど、この値が大きい。</p>
 <div class="arithmatex">\[ \text{パラメータを1つ増やすと、ペナルティは}\quad 2(k+1)-2k \;=\; 2 \quad\text{ちょうど増える} \]</div>
 <p>🔴 <strong>これが「2」の出どころである。</strong>
 新しい変数を1つ入れると、AICは<strong>まず 2 だけ悪くなる</strong>。
-それを取り返すには、当てはまり <span class="arithmatex">\(-2\log L\)</span> を <strong>2以上</strong> 下げなければならない。</p>
+それを取り返すには、当てはまり <span class="arithmatex">\(-2\log L\)</span> を <strong>2 下げれば同点</strong>、
+<strong>2 を超えて下げれば改善</strong>ということになる。</p>
 <blockquote>
 <p><strong><span class="arithmatex">\(\Delta=2\)</span> は「パラメータ1個の値段」である。</strong></p>
 </blockquote>
 <p>🔴 <strong>ただし、逆は言えない。</strong>「差がちょうど2 ＝ 当てはまりは同じでパラメータが1個多い」ではない。
 <strong>パラメータ数が同じままでも、<span class="arithmatex">\(-2\log L\)</span> が2違えばAICは2違う。</strong><span class="arithmatex">\(\Delta=2\)</span> という値だけからは、
 それが「複雑さの差」なのか「当てはまりの差」なのかは分からない。</p>
-<p>ここから言えるのは、<strong>「2」という目安の数字が、パラメータ1個ぶんの値段と同じ大きさだ</strong>という一点である。
+<p>ここから言えるのは、<strong>「2」という目安の数字が、パラメータ1個ぶんの値段と同じ大きさだ</strong>という一点だけである。
 だから「差が2以内なら決めかねる」という経験則には、<strong>値段1個ぶんも違わないのだから</strong>という読み方ができる。
-しかし <strong>それ以上のことを「2」に読み込んではいけない。</strong></p>
+🔴 <strong>だが、これは経験則の由来を説明しているだけで、経験則そのものを導いたわけではない。</strong>
+「なぜ 2 であって 3 ではないのか」に、式からの答えはない。</p>
 </div>
 <div>
 <div class="arithmatex">\[ e^{-10/2} \;=\; e^{-5} \;=\; 0.0067 \qquad(\text{重みにして }0.7\%) \]</div>
@@ -1656,7 +1666,7 @@ AICは<strong>差</strong>で比べる相対指標で、複雑さには<strong>�
 </tr>
 <tr>
 <td>AIC</td>
-<td>−2×<strong>最大対数尤度</strong> ＋ 2×パラメータ数。小さいほど良い</td>
+<td>−2×対数尤度 ＋ 2×パラメータ数。小さいほど良い</td>
 </tr>
 <tr>
 <td>オッカムの剃刀</td>
@@ -1681,7 +1691,7 @@ AICは<strong>差</strong>で比べる相対指標で、複雑さには<strong>�
 <h3 id="a10-440">パートA：選択問題（各10点 ×4＝40点）<a class="headerlink" href="#a10-440" title="Permanent link">&para;</a></h3>
 <p><strong>A1.</strong> 過学習が起きると、訓練データへの当てはまり（訓練R²）とテストデータの予測誤差はそれぞれどうなるか。</p>
 <ul>
-<li>(ア) 訓練R²は上がり続けるが、テスト誤差は悪化していく</li>
+<li>(ア) 訓練R²は下がらないが、テスト誤差は悪化していく</li>
 <li>(イ) 両方とも良くなり続ける</li>
 <li>(ウ) 訓練R²が下がり、テスト誤差も下がる</li>
 </ul>
