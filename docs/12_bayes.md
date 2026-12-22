@@ -13,6 +13,7 @@
     - [📓 Colabノートを開く（12_bayes.ipynb）](https://colab.research.google.com/github/aonoa68/toukei-1/blob/main/colab/12_bayes.ipynb)
     - [📝 課題を提出する（Moodle・第12回）](https://moodle.hokusei.ac.jp/mod/assign/view.php?id=990633)
     - 課題の本文は**このページの末尾**にあります
+    - [🤖 NotebookLMで復習する](https://notebook.google.com/notebook/8168b4ac-7c01-4180-ac4f-a3a81d29cb64)（この回の内容をAIに質問できます）
 <!-- LINKS:END -->
 
 !!! tip "考え方をガイドで確かめる"
@@ -466,7 +467,7 @@ $$
 
 ## 今日の課題（Moodle提出）
 
-**配点：100点（選択40点 ＋ 記述60点）／ 提出先：Moodle ／ 提出期限：次回授業の開始時刻まで**
+**配点：100点（選択40点 ＋ 記述60点）／ 提出先：Moodle ／ 提出期限：2027年1月12日（火）10:35**（＝第13回の開始時刻）
 
 Colab `12_bayes.ipynb` を実行したうえで答えること。
 
