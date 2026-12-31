@@ -13,7 +13,7 @@
     - [📓 Colabノートを開く（07_estimation.ipynb）](https://colab.research.google.com/github/aonoa68/toukei-1/blob/main/colab/07_estimation.ipynb)
     - [📝 課題を提出する（Moodle・第7回）](https://moodle.hokusei.ac.jp/mod/assign/view.php?id=990628)
     - 課題の本文は**このページの末尾**にあります
-    - [🤖 NotebookLMで復習する](https://notebook.google.com/notebook/6b4f250e-ac4f-4689-9f3a-557ada5fb037)（この回の内容をAIに質問できます。解説動画もあります）
+    - [🤖 NotebookLMで復習する](https://notebook.google.com/notebook/6b4f250e-ac4f-4689-9f3a-557ada5fb037)（この回の内容をAIに質問できます。7分22秒の解説動画もあります）
 <!-- LINKS:END -->
 
 !!! abstract "一言でいうと"
