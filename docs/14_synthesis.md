@@ -13,6 +13,7 @@
     - [📓 Colabノートを開く（14_synthesis.ipynb）](https://colab.research.google.com/github/aonoa68/toukei-1/blob/main/colab/14_synthesis.ipynb)
     - [📝 課題を提出する（Moodle・第14回）](https://moodle.hokusei.ac.jp/mod/assign/view.php?id=990635)
     - 課題の本文は**このページの末尾**にあります
+    - [🤖 NotebookLMで復習する](https://notebook.google.com/notebook/8ceb5f6a-3676-4aa8-a2eb-65701b963ce3)（この回の内容をAIに質問できます。7分21秒の解説動画もあります）
 <!-- LINKS:END -->
 
 ## この回のゴール

@@ -13,6 +13,7 @@
     - [📓 Colabノートを開く（13_pca.ipynb）](https://colab.research.google.com/github/aonoa68/toukei-1/blob/main/colab/13_pca.ipynb)
     - [📝 課題を提出する（Moodle・第13回）](https://moodle.hokusei.ac.jp/mod/assign/view.php?id=990634)
     - 課題の本文は**このページの末尾**にあります
+    - [🤖 NotebookLMで復習する](https://notebook.google.com/notebook/40c780f4-d29c-434d-be17-c85b9e320601)（この回の内容をAIに質問できます。5分37秒の解説動画もあります）
 <!-- LINKS:END -->
 
 !!! tip "考え方をガイドで確かめる"
