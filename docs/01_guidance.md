@@ -11,7 +11,7 @@
 !!! info "今日のリンク"
     - [📊 スライドを開く](slides/01.html)
     - [📓 Colabノートを開く（01_intro.ipynb）](https://colab.research.google.com/github/aonoa68/toukei-1/blob/main/colab/01_intro.ipynb)
-    - [🎬 解説動画を見る（8分半）](https://notebook.google.com/notebook/ba0040f2-ea73-40cd-b957-929e4732c398)
+    - [🎬 解説動画を見る（8分27秒）](https://notebook.google.com/notebook/ba0040f2-ea73-40cd-b957-929e4732c398)
     - [📝 課題を提出する（Moodle・第1回）](https://moodle.hokusei.ac.jp/mod/assign/view.php?id=990544)
     - 課題の本文は**このページの末尾**にあります
 <!-- LINKS:END -->
